@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import ComposableArchitecture
 @preconcurrency import SwiftUI
 
@@ -10,6 +11,12 @@ struct Photos: Reducer {
         var imageURL: URL
         /// 撮影に使ったカメラ。カメラ切替より前に撮られた写真は nil（＝不明）。
         var cameraID: CameraID?
+
+        /// Resolve the file in the current sandbox even if an older record stores a previous root.
+        var documentImageURL: URL? {
+            FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?
+                .appendingPathComponent(imageURL.lastPathComponent)
+        }
     }
 
     @ObservableState
@@ -98,34 +105,58 @@ struct PhotosView: View {
 
 struct PhotoRowView: View {
     let photo: Photos.Photo
+    @Environment(\.displayScale) private var displayScale
+    @State private var thumbnail: CGImage?
+
+    private let side: CGFloat = 100
+
+    private struct ThumbnailRequest: Equatable {
+        let url: URL
+        let maxPixelSize: Int
+    }
 
     var body: some View {
+        // Allow enough pixels on the short edge of a 4:3 photo to fill the square tile.
+        let request = photo.documentImageURL.map {
+            ThumbnailRequest(url: $0, maxPixelSize: Int(ceil(side * displayScale * 4 / 3)))
+        }
         VStack(alignment: .leading) {
-            if let imagePath = imagePathInDocuments(fileName: photo.imageURL.lastPathComponent),
-               let uiImage = UIImage(contentsOfFile: imagePath) {
-                Image(uiImage: uiImage)
+            if let thumbnail {
+                Image(uiImage: UIImage(cgImage: thumbnail))
                     .resizable()
                     .scaledToFill()
-
             } else {
                 ProgressView()
             }
-
-        }.frame(width: 100, height: 100)
-        .clipped()
-
-
-    }
-
-    func imagePathInDocuments(fileName: String) -> String? {
-        let paths = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)
-        guard let documentDirectory = paths.first else {
-            return nil
         }
-        return documentDirectory.appendingPathComponent(fileName).path
+        .frame(width: side, height: side)
+        .clipped()
+        .task(id: request) {
+            thumbnail = nil
+            guard let request else { return }
+            let image = await PhotoThumbnailLoader.shared.load(from: request.url, maxPixelSize: request.maxPixelSize)
+            guard !Task.isCancelled else { return }
+            thumbnail = image
+        }
     }
+}
 
+actor PhotoThumbnailLoader {
+    static let shared = PhotoThumbnailLoader()
 
+    func load(from fileURL: URL, maxPixelSize: Int) -> CGImage? {
+        // Serialize decoding so a fast scroll does not decode full-size source files all at once.
+        guard !Task.isCancelled,
+              let source = CGImageSourceCreateWithURL(fileURL as CFURL, [
+                kCGImageSourceShouldCache: false
+              ] as CFDictionary) else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
+            kCGImageSourceShouldCacheImmediately: true
+        ] as CFDictionary)
+    }
 }
 
 extension Photos.Photo {

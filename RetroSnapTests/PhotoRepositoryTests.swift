@@ -223,3 +223,35 @@ final class CameraCaptureStorageTests: XCTestCase {
         }
     }
 }
+
+final class PhotoDisplayTests: XCTestCase {
+    func testLegacyPathResolvesInCurrentDocumentsDirectory() throws {
+        let photo = Photos.Photo(
+            id: UUID(),
+            name: "",
+            imageURL: URL(fileURLWithPath: "/old-sandbox/Documents/shot.png")
+        )
+        let documents = try XCTUnwrap(FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first)
+
+        XCTAssertEqual(photo.documentImageURL, documents.appendingPathComponent("shot.png"))
+    }
+
+    func testThumbnailKeepsThePhotoAspectWithinThePixelLimit() async throws {
+        let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).png")
+        defer { try? FileManager.default.removeItem(at: fileURL) }
+
+        let size = CGSize(width: 1600, height: 1200)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let photo = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            UIColor.orange.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+        }
+        try XCTUnwrap(photo.pngData()).write(to: fileURL)
+
+        let loaded = await PhotoThumbnailLoader.shared.load(from: fileURL, maxPixelSize: 400)
+        let thumbnail = try XCTUnwrap(loaded)
+        XCTAssertEqual(thumbnail.width, 400)
+        XCTAssertEqual(thumbnail.height, 300)
+    }
+}

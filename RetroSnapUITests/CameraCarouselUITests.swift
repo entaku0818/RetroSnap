@@ -63,7 +63,7 @@ final class CameraCarouselUITests: XCTestCase {
         }
     }
 
-    func testPortraitCaptureIgnoresDoubleTapAndResumesAfterReview() {
+    func testPortraitCaptureIgnoresDoubleTapAndResumesAfterReview() throws {
         let app = launchCamera()
         let shutter = app.buttons["camera.shutter"]
         let preview = cameraElement("camera.preview", in: app)
@@ -102,6 +102,17 @@ final class CameraCarouselUITests: XCTestCase {
         } else {
             XCTAssertEqual(laterPhotos.count, 2)
         }
+
+        let latestPhoto = app.buttons[try XCTUnwrap(laterPhotos.first)]
+        add(attachment(named: "camera-photo-list", shot: XCUIScreen.main.screenshot()))
+        latestPhoto.tap()
+        let share = app.buttons["photos.share"]
+        XCTAssertTrue(share.waitForExistence(timeout: 5))
+        XCTAssertTrue(share.isEnabled)
+        share.tap()
+        let activityList = cameraElement("ActivityListView", in: app)
+        XCTAssertTrue(activityList.waitForExistence(timeout: 5))
+        add(attachment(named: "camera-photo-share", shot: XCUIScreen.main.screenshot()))
     }
 
     func testLandscapeCameraKeepsControlsReachableAndShowsAReview() {

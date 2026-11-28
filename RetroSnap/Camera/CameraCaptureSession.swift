@@ -47,15 +47,6 @@ enum CameraOrientation: CaseIterable {
 
     var isPortrait: Bool { self == .portrait || self == .portraitUpsideDown }
 
-    var rotationAngle: CGFloat {
-        switch self {
-        case .portrait: return 90
-        case .portraitUpsideDown: return 270
-        case .landscapeLeft: return 180
-        case .landscapeRight: return 0
-        }
-    }
-
     var legacyVideoOrientation: AVCaptureVideoOrientation {
         switch self {
         case .portrait: return .portrait
@@ -434,14 +425,13 @@ final class CameraCaptureSession: NSObject {
 
     private func apply(_ orientation: CameraOrientation, to connection: AVCaptureConnection?) {
         guard let connection else { return }
-        if #available(iOS 17.0, *) {
-            let angle = deviceRotationAngles[orientation] ?? orientation.rotationAngle
-            if connection.isVideoRotationAngleSupported(angle) {
-                if connection.videoRotationAngle != angle {
-                    connection.videoRotationAngle = angle
-                }
-                return
+        if #available(iOS 27.0, *),
+           let angle = deviceRotationAngles[orientation],
+           connection.isVideoRotationAngleSupported(angle) {
+            if connection.videoRotationAngle != angle {
+                connection.videoRotationAngle = angle
             }
+            return
         }
         if connection.isVideoOrientationSupported, connection.videoOrientation != orientation.legacyVideoOrientation {
             connection.videoOrientation = orientation.legacyVideoOrientation

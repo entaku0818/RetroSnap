@@ -175,17 +175,16 @@ final class CameraCaptureSettingsTests: XCTestCase {
         )
     }
 
-    func testInterfaceOrientationMapsToModernRotationAndLegacyVideoOrientation() throws {
-        let expectations: [(UIInterfaceOrientation, CGFloat, AVCaptureVideoOrientation)] = [
-            (.portrait, 90, .portrait),
-            (.portraitUpsideDown, 270, .portraitUpsideDown),
-            (.landscapeLeft, 180, .landscapeLeft),
-            (.landscapeRight, 0, .landscapeRight),
+    func testInterfaceOrientationMapsToAVCaptureVideoOrientation() throws {
+        let expectations: [(UIInterfaceOrientation, AVCaptureVideoOrientation)] = [
+            (.portrait, .portrait),
+            (.portraitUpsideDown, .portraitUpsideDown),
+            (.landscapeLeft, .landscapeLeft),
+            (.landscapeRight, .landscapeRight),
         ]
 
-        for (interfaceOrientation, angle, legacyOrientation) in expectations {
+        for (interfaceOrientation, legacyOrientation) in expectations {
             let orientation = try XCTUnwrap(CameraOrientation(interfaceOrientation: interfaceOrientation))
-            XCTAssertEqual(orientation.rotationAngle, angle)
             XCTAssertEqual(orientation.legacyVideoOrientation, legacyOrientation)
         }
         XCTAssertNil(CameraOrientation(interfaceOrientation: .unknown))
