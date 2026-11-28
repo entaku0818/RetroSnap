@@ -33,7 +33,7 @@ final class CameraStoreUITests: XCTestCase {
         chip.tap()
         record(XCUIScreen.main.screenshot(), as: "heisei-preview")
         app.buttons["camera.shutter"].tap()
-        XCTAssertTrue(app.alerts.staticTexts["Saved to your photo library"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.alerts.staticTexts["Saved in RetroSnap"].waitForExistence(timeout: 15))
         XCTAssertFalse(element("store.row.nightneon", in: app).exists)
         XCTAssertFalse(element("camera.lockedNotice", in: app).exists)
         record(XCUIScreen.main.screenshot(), as: "heisei-saved")
@@ -175,7 +175,7 @@ final class CameraStoreUITests: XCTestCase {
 
     private func launchApp(arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = arguments
+        app.launchArguments = arguments + ["-ui-testing-skip-photo-library"]
         app.launch()
         dismissTrackingPromptIfPresent()
         return app

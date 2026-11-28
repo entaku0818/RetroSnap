@@ -5,10 +5,26 @@
 //  Created by 遠藤拓弥 on 30.9.2023.
 //
 
-import Foundation
+import CoreImage
 import UIKit
 
 extension UIImage {
+    /// Apply the stored EXIF orientation in Core Image without allocating a second full-size bitmap.
+    var orientedCIImage: CIImage? {
+        guard let source = cgImage.map(CIImage.init(cgImage:)) ?? ciImage else { return nil }
+        switch imageOrientation {
+        case .up: return source
+        case .upMirrored: return source.oriented(.upMirrored)
+        case .down: return source.oriented(.down)
+        case .downMirrored: return source.oriented(.downMirrored)
+        case .left: return source.oriented(.left)
+        case .leftMirrored: return source.oriented(.leftMirrored)
+        case .right: return source.oriented(.right)
+        case .rightMirrored: return source.oriented(.rightMirrored)
+        @unknown default: return source
+        }
+    }
+
     /// ピクセルの並びを `.up` に揃えた画像を返す。
     ///
     /// `AVCapturePhoto` から作った `UIImage` は、ピクセルは横倒しのままで

@@ -1,528 +1,714 @@
-
-
-import SwiftUI
-import UIKit
-import AVFoundation
-import Photos
+import AppTrackingTransparency
 import Combine
 import ComposableArchitecture
-import AppTrackingTransparency
+import os
+import SwiftUI
+import UIKit
 
+struct CameraShutter {
+    private(set) var request: CameraCaptureRequest?
 
-class CameraViewController: UIViewController {
+    mutating func begin(_ request: CameraCaptureRequest) -> Bool {
+        guard self.request == nil else { return false }
+        self.request = request
+        return true
+    }
 
-    var captureSession: AVCaptureSession!
-    var cameraOutput: AVCapturePhotoOutput!
-    var videoOutput: AVCaptureVideoDataOutput!
-    /// 現像済みのライブプレビュー。生の映像は画面に出さない。
-    var filmPreviewView: FilmPreviewView!
-    var capturedImageView: UIImageView!
-    var closeButton: UIButton!
-    var goToPhotosButton: UIButton!
-    var captureButton: UIButton!
-    var settingsButton: UIButton!
-    /// カメラ切替カルーセル（SwiftUI）のホスト。
-    private var carouselHost: UIHostingController<CameraCarouselView>!
-    /// 未購入カメラで撮ったときに出す「保存には購入が要る」の掲示。
-    private var lockedNoticeView: UIView!
+    mutating func finish() -> CameraCaptureRequest? {
+        defer { request = nil }
+        return request
+    }
+}
 
-    /// 撮影画面とカルーセルが共有する選択状態。ラインナップは CameraCatalog が唯一の情報源。
-    let cameraSelection = CameraSelection()
-    private var selectionObservation: AnyCancellable?
+final class CameraViewController: UIViewController {
+    fileprivate static let backgroundColor = UIColor(red: 0.065, green: 0.069, blue: 0.075, alpha: 1)
+    private static let panelColor = UIColor(red: 0.112, green: 0.121, blue: 0.132, alpha: 1)
+    private static let lineColor = UIColor(white: 1, alpha: 0.12)
+    private static let log = Logger(subsystem: "com.entaku.RetroSnap", category: "CameraUI")
 
-    /// 所有判定の唯一の入口。
-    let store = StoreClient.shared
+    private let cameraSelection = CameraSelection()
+    private let store = StoreClient.shared
+    private let captureSession = CameraCaptureSession()
+    private lazy var filmPreviewView = FilmPreviewView(camera: cameraSelection.selected)
+    private lazy var carouselHost = UIHostingController(
+        rootView: CameraCarouselView(selection: cameraSelection, store: store)
+    )
 
-    /// 現像は済んだが、未購入カメラだったので保存を保留している1枚。
-    /// 購入が通ったらこれを保存する。買わずに閉じたら保存しないまま捨てる。
-    private var pendingCapture: (image: UIImage, camera: CameraSpec)?
+    private let stage = UIView()
+    private let capturedImageView = UIImageView()
+    private let cameraMessage = UILabel()
+    private let cameraSpinner = UIActivityIndicatorView(style: .medium)
+    private let panel = UIView()
+    private let layout = UIStackView()
+    private let captureButton = CameraShutterButton()
+    private let settingsButton = UIButton(type: .system)
+    private let photosButton = UIButton(type: .system)
+    private let closeButton = UIButton(type: .system)
+    private let savingLabel = UILabel()
+    private let lockedNotice = UIStackView()
 
-    /// 現像に使うカメラ。
-    var selectedCamera: CameraSpec { cameraSelection.selected }
+    private var panelWidth: NSLayoutConstraint?
+    private var panelContentTop: NSLayoutConstraint?
+    private var previewAspect: NSLayoutConstraint?
+    private var reviewAspect: NSLayoutConstraint?
+    private var subscriptions: Set<AnyCancellable> = []
 
-    /// `startRunning` / `stopRunning` は同期的に時間が掛かるのでメインから逃がす。
-    private let sessionQueue = DispatchQueue(label: "com.entaku.RetroSnap.CaptureSession")
-    /// 映像フレームの受け口。
-    private let videoQueue = DispatchQueue(label: "com.entaku.RetroSnap.VideoOutput", qos: .userInitiated)
+    private var orientation: CameraOrientation = .portrait
+    private var sessionState: CameraCaptureSession.State = .idle
+    private var sessionRequested = false
+    private var cameraVisible = false
+    private var sheetPresented = false
+    private var shutter = CameraShutter()
+    private var pendingCapture: (image: UIImage, request: CameraCaptureRequest)?
+    private var isSaving = false
+    private var feedback: CameraFeedback?
 
+    private enum CameraFeedback {
+        case saved
+        case saveFailed
+        case captureFailed
+    }
+
+    private var isReviewing: Bool { capturedImageView.image != nil }
+
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        view.backgroundColor = Self.backgroundColor
+        view.overrideUserInterfaceStyle = .dark
 
-        view.backgroundColor = .black
-
-        setupPreviewView()
-        setupCameraSession()
-
-        // 画像を表示するUIImageViewを作成
-        capturedImageView = UIImageView(frame: view.bounds)
-        capturedImageView.contentMode = .scaleToFill
-        capturedImageView.isHidden = true
-        view.addSubview(capturedImageView)
-
-        // 閉じるボタンを追加
-        closeButton = UIButton(frame: CGRect(x: view.bounds.width - 50, y: 20, width: 45, height: 45))
-        if let closeImage = UIImage(systemName: "xmark") {
-            closeButton.setImage(closeImage, for: .normal)
-            closeButton.tintColor = .white
-        }
-        closeButton.addTarget(self, action: #selector(hideCapturedImage), for: .touchUpInside)
-        closeButton.isHidden = true
-        view.addSubview(closeButton)
-
-        setupCaptureButton()
-        setupGoToPhotosButton()
-        setupSettingsButton()
-        setupCameraCarousel()
-        setupLockedNotice()
-
-        checkTrackingAuthorizationStatus()
+        configureLayout()
+        configureStage()
+        configureControlPanel()
+        configureCamera()
+        updateControls()
+        requestTrackingAuthorization()
     }
 
-    private func checkTrackingAuthorizationStatus() {
-        switch ATTrackingManager.trackingAuthorizationStatus {
-        case .notDetermined:
-            requestTrackingAuthorization()
-        case .restricted:  break
-        case .denied:  break
-        case .authorized:  break
-        @unknown default:  break
-        }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        cameraVisible = true
+        refreshSession()
     }
 
-    private func requestTrackingAuthorization() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            ATTrackingManager.requestTrackingAuthorization { status in
-                switch status {
-                case .notDetermined: break
-                case .restricted:  break
-                case .denied:  break
-                case .authorized:  break
-                @unknown default:  break
-                }
-            }
-        }
-    }
-
-    func setupGoToPhotosButton() {
-        goToPhotosButton = UIButton(frame: CGRect(x: view.bounds.width - 60, y: view.bounds.height - 140, width: 45, height: 45))
-        goToPhotosButton.backgroundColor = .white
-        goToPhotosButton.tintColor = .black
-        goToPhotosButton.layer.cornerRadius = 5
-        if let photoImage = UIImage(systemName: "photo") { // This is just one of many symbols available
-            goToPhotosButton.setImage(photoImage, for: .normal)
-        }
-        goToPhotosButton.addTarget(self, action: #selector(openPhotosView), for: .touchUpInside)
-        view.addSubview(goToPhotosButton)
-    }
-
-    /// 設定（購入の復元・カメラストアへの導線）を開く歯車。
-    func setupSettingsButton() {
-        settingsButton = UIButton(frame: CGRect(x: 15, y: 20, width: 45, height: 45))
-        if let gear = UIImage(systemName: "gearshape") {
-            settingsButton.setImage(gear, for: .normal)
-            settingsButton.tintColor = .white
-        }
-        settingsButton.accessibilityIdentifier = "camera.settings"
-        settingsButton.addTarget(self, action: #selector(openSettings), for: .touchUpInside)
-        view.addSubview(settingsButton)
-    }
-
-    @objc func openSettings() {
-        let settings = SettingsView(store: store)
-        present(UIHostingController(rootView: settings), animated: true)
-    }
-
-    @objc func openPhotosView() {
-        let photosView = PhotosView(store: Store(initialState: Photos.State()) {
-            Photos()
-        })
-        let hostVC = UIHostingController(rootView: photosView)
-        self.present(hostVC, animated: true)
-    }
-
-    @objc func hideCapturedImage() {
-        capturedImageView.isHidden = true
-        captureButton.isHidden = false
-        closeButton.isHidden = true
-        filmPreviewView.isHidden = false
-        carouselHost.view.isHidden = false
-        lockedNoticeView.isHidden = true
-        settingsButton.isHidden = false
-        // 買わずに閉じたので、この1枚は保存しないまま捨てる。
-        pendingCapture = nil
-    }
-
-    // MARK: - プレビュー
-
-    private func setupPreviewView() {
-        filmPreviewView = FilmPreviewView(camera: selectedCamera)
-        filmPreviewView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(filmPreviewView)
-        NSLayoutConstraint.activate([
-            filmPreviewView.topAnchor.constraint(equalTo: view.topAnchor),
-            filmPreviewView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            filmPreviewView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            filmPreviewView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-        ])
-    }
-
-    // MARK: - カメラ切替
-
-    private func setupCameraCarousel() {
-        let carousel = CameraCarouselView(selection: cameraSelection, store: store)
-        carouselHost = UIHostingController(rootView: carousel)
-        carouselHost.view.backgroundColor = .clear
-        carouselHost.view.translatesAutoresizingMaskIntoConstraints = false
-
-        addChild(carouselHost)
-        view.addSubview(carouselHost.view)
-        carouselHost.didMove(toParent: self)
-
-        // 撮影ボタン（画面下から 120pt の中心・半径 35）の真上に置く。
-        NSLayoutConstraint.activate([
-            carouselHost.view.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            carouselHost.view.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            carouselHost.view.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -170),
-        ])
-
-        // 選択が変わったらライブプレビューへ即座に伝える。
-        // 撮影後ではなく「選んだ瞬間」に写りが変わるのが、このカルーセルの主目的。
-        selectionObservation = cameraSelection.$selected
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] spec in
-                self?.filmPreviewView.camera = spec
-            }
-    }
-
-    // MARK: - 購入ゲート
-
-    /// 未購入カメラで撮ったときに、撮った絵の上に出す掲示。
-    ///
-    /// 「押しても何も起きない」を作らないための面。写りは見せたうえで、
-    /// 保存できていないことと、どうすれば保存できるかを必ず文字で出す。
-    private func setupLockedNotice() {
-        let container = UIView()
-        container.backgroundColor = UIColor.black.withAlphaComponent(0.72)
-        container.layer.cornerRadius = 14
-        container.translatesAutoresizingMaskIntoConstraints = false
-        container.isHidden = true
-        container.accessibilityIdentifier = "camera.lockedNotice"
-
-        let label = UILabel()
-        label.text = String(localized: "capture.locked.notice")
-        label.textColor = .white
-        label.font = .preferredFont(forTextStyle: .subheadline)
-        label.numberOfLines = 0
-        label.textAlignment = .center
-        label.translatesAutoresizingMaskIntoConstraints = false
-
-        let button = UIButton(type: .system)
-        button.setTitle(String(localized: "capture.locked.openStore"), for: .normal)
-        button.titleLabel?.font = .preferredFont(forTextStyle: .headline)
-        button.setTitleColor(.black, for: .normal)
-        button.backgroundColor = .white
-        button.layer.cornerRadius = 10
-        button.accessibilityIdentifier = "camera.lockedNotice.openStore"
-        button.addTarget(self, action: #selector(openStoreForPendingCapture), for: .touchUpInside)
-        button.translatesAutoresizingMaskIntoConstraints = false
-
-        container.addSubview(label)
-        container.addSubview(button)
-        view.addSubview(container)
-        lockedNoticeView = container
-
-        NSLayoutConstraint.activate([
-            container.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 24),
-            container.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -24),
-            container.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -60),
-
-            label.topAnchor.constraint(equalTo: container.topAnchor, constant: 16),
-            label.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
-            label.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
-
-            button.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 12),
-            button.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
-            button.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
-            button.heightAnchor.constraint(equalToConstant: 44),
-            button.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -16),
-        ])
-    }
-
-    @objc private func openStoreForPendingCapture() {
-        presentCameraStore(highlighting: pendingCapture?.camera.id)
-    }
-
-    /// カメラストアを出す。閉じたときに所有状態を見直し、買えていれば保留中の1枚を保存する。
-    private func presentCameraStore(highlighting id: CameraID?) {
-        let storeView = CameraStoreView(
-            store: store,
-            highlighted: id,
-            onFinish: { [weak self] in self?.savePendingCaptureIfUnlocked() }
-        )
-        present(UIHostingController(rootView: storeView), animated: true)
-    }
-
-    /// 購入が通っていれば、保留していた1枚をそのまま保存する。
-    /// 通っていなければ掲示を出したまま何もしない（黙って消さない）。
-    private func savePendingCaptureIfUnlocked() {
-        guard let pending = pendingCapture, store.isUnlocked(pending.camera) else { return }
-
-        pendingCapture = nil
-        lockedNoticeView.isHidden = true
-        save(pending.image, camera: pending.camera)
-    }
-
-    // MARK: - セッション
-
-    func setupCameraSession() {
-        captureSession = AVCaptureSession()
-
-        guard let backCamera = AVCaptureDevice.default(for: .video) else {
-            print("Unable to access the camera!")
-            showSampleFrameIfSimulator()
-            return
-        }
-
-        do {
-            let input = try AVCaptureDeviceInput(device: backCamera)
-            captureSession.beginConfiguration()
-
-            if captureSession.canAddInput(input) {
-                captureSession.addInput(input)
-            }
-
-            // Photo output
-            cameraOutput = AVCapturePhotoOutput()
-            if captureSession.canAddOutput(cameraOutput) {
-                captureSession.addOutput(cameraOutput)
-            }
-
-            // Video output（ライブプレビューを現像するための素材）
-            videoOutput = AVCaptureVideoDataOutput()
-            videoOutput.videoSettings = [
-                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
-            ]
-            // 現像が追いつかないフレームは捨てる。溜めるとプレビューが遅れて手応えが悪くなる。
-            videoOutput.alwaysDiscardsLateVideoFrames = true
-            videoOutput.setSampleBufferDelegate(self, queue: videoQueue)
-            if captureSession.canAddOutput(videoOutput) {
-                captureSession.addOutput(videoOutput)
-            }
-
-            captureSession.commitConfiguration()
-
-            applyPortraitOrientation(to: videoOutput.connection(with: .video))
-
-            sessionQueue.async { [weak self] in
-                self?.captureSession.startRunning()
-            }
-
-        } catch {
-            print("Error accessing the camera: \(error)")
-        }
-    }
-
-    /// 映像バッファは既定で横倒しなので、縦位置に揃えてから現像へ渡す。
-    private func applyPortraitOrientation(to connection: AVCaptureConnection?) {
-        guard let connection else { return }
-
-        if #available(iOS 17.0, *) {
-            if connection.isVideoRotationAngleSupported(90) {
-                connection.videoRotationAngle = 90
-            }
-        } else if connection.isVideoOrientationSupported {
-            connection.videoOrientation = .portrait
-        }
-    }
-
-    /// シミュレータには実カメラが無いので、代わりに手続き的な1枚を現像パイプラインへ流す。
-    /// 実機では何もしない（`SamplePreviewFrame` 自体がシミュレータ限定でコンパイルされる）。
-    private func showSampleFrameIfSimulator() {
-        #if targetEnvironment(simulator)
-        guard let frame = SamplePreviewFrame.make() else { return }
-        // レイアウト確定後でないと縮小先の幅が決まらないので、次のループで流す。
-        DispatchQueue.main.async { [weak self] in
-            self?.filmPreviewView.enqueue(frame)
-        }
-        #endif
-    }
-
-    func setupCaptureButton() {
-        captureButton = UIButton(frame: CGRect(x: 0, y: 0, width: 70, height: 70))
-        captureButton.backgroundColor = .white
-        captureButton.layer.cornerRadius = 35
-        captureButton.center = CGPoint(x: view.center.x, y: view.bounds.maxY - 120)
-        captureButton.accessibilityIdentifier = "camera.shutter"
-        captureButton.addTarget(self, action: #selector(takePhoto), for: .touchUpInside)
-        view.addSubview(captureButton)
-    }
-
-    @objc func takePhoto() {
-        if let cameraOutput {
-            let settings = AVCapturePhotoSettings()
-            cameraOutput.capturePhoto(with: settings, delegate: self)
-            return
-        }
-
-        // 実カメラが無いのはシミュレータだけ。プレビューと同じ1枚をシャッターの結果として流し、
-        // 購入ゲートから保存までを実機と同じ経路で確認できるようにする。
-        #if targetEnvironment(simulator)
-        if let still = SamplePreviewFrame.makeImage() {
-            handleCapturedImage(still)
-        }
-        #endif
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        refreshSession()
+        presentFeedbackIfVisible()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        sessionQueue.async { [weak self] in
-            guard let session = self?.captureSession, session.isRunning else { return }
-            session.stopRunning()
+        cameraVisible = false
+        refreshSession()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+
+        let safeSize = view.safeAreaLayoutGuide.layoutFrame.size
+        let isWide = safeSize.width > safeSize.height && safeSize.width >= 440
+        if isWide, let panelWidth {
+            let width = max(216, min(282, floor(safeSize.width * 0.38)))
+            if panelWidth.constant != width {
+                panelWidth.constant = width
+            }
+        }
+        if (layout.axis == .horizontal) != isWide {
+            panelWidth?.isActive = false
+            layout.axis = isWide ? .horizontal : .vertical
+            panelWidth?.isActive = isWide
+            panelContentTop?.isActive = !isWide
+        }
+
+        updateOrientation()
+    }
+
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: nil) { [weak self] _ in
+            self?.updateOrientation()
         }
     }
 
-    // FileSystem上に保存する。
-    // 渡すのは現像済みの画像。ここで現像はしない（現像は FilmRenderer だけが行う）
-    func saveImageToFileSystem(image: UIImage) -> URL? {
-        let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
-        let fileName = UUID().uuidString + ".png"
-        let fileURL = directory.appendingPathComponent(fileName)
+    private func configureLayout() {
+        layout.translatesAutoresizingMaskIntoConstraints = false
+        layout.axis = .vertical
+        layout.spacing = 10
+        layout.addArrangedSubview(stage)
+        layout.addArrangedSubview(panel)
+        view.addSubview(layout)
 
-        do {
-            if let data = image.pngData() {
-                try data.write(to: fileURL)
-                return fileURL
-            }
-        } catch {
-            print("Failed to save image to file system: \(error)")
-        }
-
-        return nil
+        let safeArea = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            layout.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 6),
+            layout.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor, constant: -6),
+            layout.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor, constant: 12),
+            layout.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor, constant: -12),
+        ])
+        panelWidth = panel.widthAnchor.constraint(equalToConstant: 282)
     }
 
+    private func configureStage() {
+        let preview = filmPreviewView
+        preview.isAccessibilityElement = true
+        preview.accessibilityTraits = .image
+        preview.accessibilityLabel = String(localized: "camera.control.preview")
+        preview.accessibilityIdentifier = "camera.preview"
+        previewAspect = placeImageView(preview)
 
-    // 「写真」アプリへ保存する。
-    // 読み取りは一切しないので .addOnly で要求する（要求する権限を最小にする）
-    func saveImageToPhotoLibrary(_ image: UIImage) {
-        PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
-            guard status == .authorized || status == .limited else {
-                // 断られてもアプリ内には保存済みなので、撮影自体は成立させる
-                return
-            }
+        capturedImageView.contentMode = .scaleAspectFit
+        capturedImageView.isAccessibilityElement = true
+        capturedImageView.accessibilityTraits = .image
+        capturedImageView.accessibilityLabel = String(localized: "camera.control.review")
+        capturedImageView.accessibilityIdentifier = "camera.review"
+        reviewAspect = placeImageView(capturedImageView)
 
-            PHPhotoLibrary.shared().performChanges {
-                PHAssetChangeRequest.creationRequestForAsset(from: image)
-            } completionHandler: { _, error in
-                if let error {
-                    print("Failed to save image to photo library: \(error)")
-                }
-            }
+        preview.onAspectChange = { [weak self, weak preview] ratio in
+            guard let self, let preview else { return }
+            Self.setAspect(ratio, for: preview, constraint: &self.previewAspect)
         }
+
+        cameraMessage.textColor = UIColor(white: 0.86, alpha: 1)
+        cameraMessage.textAlignment = .center
+        cameraMessage.font = .preferredFont(forTextStyle: .subheadline)
+        cameraMessage.adjustsFontForContentSizeCategory = true
+        cameraMessage.numberOfLines = 0
+        cameraMessage.translatesAutoresizingMaskIntoConstraints = false
+        stage.addSubview(cameraMessage)
+
+        cameraSpinner.color = UIColor(white: 0.88, alpha: 1)
+        cameraSpinner.translatesAutoresizingMaskIntoConstraints = false
+        stage.addSubview(cameraSpinner)
+
+        NSLayoutConstraint.activate([
+            cameraMessage.centerYAnchor.constraint(equalTo: stage.centerYAnchor),
+            cameraMessage.leadingAnchor.constraint(equalTo: stage.leadingAnchor, constant: 20),
+            cameraMessage.trailingAnchor.constraint(equalTo: stage.trailingAnchor, constant: -20),
+            cameraSpinner.centerXAnchor.constraint(equalTo: stage.centerXAnchor),
+            cameraSpinner.centerYAnchor.constraint(equalTo: stage.centerYAnchor),
+        ])
     }
 
-}
+    private func placeImageView(_ imageView: UIView) -> NSLayoutConstraint {
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        imageView.backgroundColor = .black
+        imageView.layer.cornerRadius = 9
+        imageView.layer.borderWidth = 1 / max(1, view.traitCollection.displayScale)
+        imageView.layer.borderColor = Self.lineColor.cgColor
+        imageView.clipsToBounds = true
+        imageView.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        imageView.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        stage.addSubview(imageView)
 
-// MARK: - ライブプレビュー
+        let fitWidth = imageView.widthAnchor.constraint(equalTo: stage.widthAnchor)
+        fitWidth.priority = UILayoutPriority(rawValue: 749)
+        let fitHeight = imageView.heightAnchor.constraint(equalTo: stage.heightAnchor)
+        fitHeight.priority = UILayoutPriority(rawValue: 748)
+        let aspect = imageView.widthAnchor.constraint(equalTo: imageView.heightAnchor, multiplier: 3.0 / 4.0)
+        NSLayoutConstraint.activate([
+            imageView.centerXAnchor.constraint(equalTo: stage.centerXAnchor),
+            imageView.centerYAnchor.constraint(equalTo: stage.centerYAnchor),
+            imageView.widthAnchor.constraint(lessThanOrEqualTo: stage.widthAnchor),
+            imageView.heightAnchor.constraint(lessThanOrEqualTo: stage.heightAnchor),
+            fitWidth,
+            fitHeight,
+            aspect,
+        ])
+        return aspect
+    }
 
-extension CameraViewController: AVCaptureVideoDataOutputSampleBufferDelegate {
-    func captureOutput(
-        _ output: AVCaptureOutput,
-        didOutput sampleBuffer: CMSampleBuffer,
-        from connection: AVCaptureConnection
+    private static func setAspect(_ ratio: CGFloat, for imageView: UIView, constraint: inout NSLayoutConstraint?) {
+        guard ratio.isFinite, ratio > 0,
+              constraint.map({ abs($0.multiplier - ratio) > 0.001 }) ?? true else { return }
+        constraint?.isActive = false
+        let aspect = imageView.widthAnchor.constraint(equalTo: imageView.heightAnchor, multiplier: ratio)
+        aspect.isActive = true
+        constraint = aspect
+    }
+
+    private func configureControlPanel() {
+        panel.backgroundColor = Self.panelColor
+        panel.layer.cornerRadius = 18
+        panel.layer.borderWidth = 1 / max(1, view.traitCollection.displayScale)
+        panel.layer.borderColor = Self.lineColor.cgColor
+
+        carouselHost.sizingOptions = .intrinsicContentSize
+        carouselHost.view.backgroundColor = .clear
+        addChild(carouselHost)
+
+        configureLockedNotice()
+        let controls = UIStackView(arrangedSubviews: [carouselHost.view, lockedNotice, makeButtonRow()])
+        controls.axis = .vertical
+        controls.spacing = 10
+        controls.translatesAutoresizingMaskIntoConstraints = false
+        panel.addSubview(controls)
+        carouselHost.didMove(toParent: self)
+
+        let verticalPadding: CGFloat = 12
+        let preferredTop = controls.topAnchor.constraint(equalTo: panel.topAnchor, constant: verticalPadding)
+        preferredTop.priority = UILayoutPriority(rawValue: 999)
+        panelContentTop = preferredTop
+        NSLayoutConstraint.activate([
+            controls.leadingAnchor.constraint(equalTo: panel.leadingAnchor),
+            controls.trailingAnchor.constraint(equalTo: panel.trailingAnchor),
+            controls.centerYAnchor.constraint(equalTo: panel.centerYAnchor),
+            controls.topAnchor.constraint(greaterThanOrEqualTo: panel.topAnchor, constant: verticalPadding),
+            controls.bottomAnchor.constraint(lessThanOrEqualTo: panel.bottomAnchor, constant: -verticalPadding),
+            preferredTop,
+        ])
+    }
+
+    private func makeButtonRow() -> UIView {
+        let row = UIView()
+        configureUtilityButton(
+            settingsButton, symbol: "gearshape", label: String(localized: "camera.control.settings"),
+            identifier: "camera.settings", action: #selector(openSettings)
+        )
+        configureUtilityButton(
+            photosButton, symbol: "photo.on.rectangle.angled", label: String(localized: "camera.control.photos"),
+            identifier: "camera.photos", action: #selector(openPhotosView)
+        )
+        configureUtilityButton(
+            closeButton, symbol: "xmark", label: String(localized: "camera.control.close"),
+            identifier: "camera.close", action: #selector(closeReview)
+        )
+
+        captureButton.translatesAutoresizingMaskIntoConstraints = false
+        captureButton.accessibilityLabel = String(localized: "camera.control.shutter")
+        captureButton.accessibilityIdentifier = "camera.shutter"
+        captureButton.addTarget(self, action: #selector(takePhoto), for: .touchUpInside)
+
+        savingLabel.text = String(localized: "camera.status.saving")
+        savingLabel.textColor = UIColor(white: 0.90, alpha: 1)
+        savingLabel.textAlignment = .center
+        savingLabel.font = .preferredFont(forTextStyle: .footnote)
+        savingLabel.adjustsFontForContentSizeCategory = true
+        savingLabel.numberOfLines = 2
+        savingLabel.translatesAutoresizingMaskIntoConstraints = false
+
+        for child in [settingsButton, photosButton, closeButton, captureButton, savingLabel] as [UIView] {
+            row.addSubview(child)
+        }
+        NSLayoutConstraint.activate([
+            row.heightAnchor.constraint(equalToConstant: 72),
+            settingsButton.leadingAnchor.constraint(equalTo: row.leadingAnchor, constant: 18),
+            settingsButton.centerYAnchor.constraint(equalTo: row.centerYAnchor),
+            closeButton.leadingAnchor.constraint(equalTo: settingsButton.leadingAnchor),
+            closeButton.centerYAnchor.constraint(equalTo: row.centerYAnchor),
+            photosButton.trailingAnchor.constraint(equalTo: row.trailingAnchor, constant: -18),
+            photosButton.centerYAnchor.constraint(equalTo: row.centerYAnchor),
+            captureButton.centerXAnchor.constraint(equalTo: row.centerXAnchor),
+            captureButton.centerYAnchor.constraint(equalTo: row.centerYAnchor),
+            captureButton.widthAnchor.constraint(equalToConstant: 72),
+            captureButton.heightAnchor.constraint(equalTo: captureButton.widthAnchor),
+            savingLabel.leadingAnchor.constraint(equalTo: closeButton.trailingAnchor, constant: 8),
+            savingLabel.trailingAnchor.constraint(equalTo: photosButton.leadingAnchor, constant: -8),
+            savingLabel.centerYAnchor.constraint(equalTo: row.centerYAnchor),
+        ])
+        return row
+    }
+
+    private func configureUtilityButton(
+        _ button: UIButton, symbol: String, label: String, identifier: String, action: Selector
     ) {
-        guard let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-        filmPreviewView.enqueue(CIImage(cvPixelBuffer: buffer))
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(
+            pointSize: 19, weight: .medium
+        )), for: .normal)
+        button.tintColor = UIColor(white: 0.92, alpha: 1)
+        button.backgroundColor = UIColor(white: 1, alpha: 0.065)
+        button.layer.cornerRadius = 14
+        button.layer.borderWidth = 1 / max(1, view.traitCollection.displayScale)
+        button.layer.borderColor = Self.lineColor.cgColor
+        button.accessibilityLabel = label
+        button.accessibilityIdentifier = identifier
+        button.addTarget(self, action: action, for: .touchUpInside)
+        NSLayoutConstraint.activate([
+            button.widthAnchor.constraint(equalToConstant: 48),
+            button.heightAnchor.constraint(equalTo: button.widthAnchor),
+        ])
     }
-}
 
-extension CameraViewController: AVCapturePhotoCaptureDelegate {
-    func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
-        guard let data = photo.fileDataRepresentation(), let image = UIImage(data: data) else {
-            return
+    private func configureLockedNotice() {
+        let label = UILabel()
+        label.text = String(localized: "capture.locked.notice")
+        label.textColor = UIColor(white: 0.93, alpha: 1)
+        label.font = .preferredFont(forTextStyle: .subheadline)
+        label.adjustsFontForContentSizeCategory = true
+        label.numberOfLines = 0
+        label.textAlignment = .center
+        label.accessibilityIdentifier = "camera.lockedNotice"
+
+        var configuration = UIButton.Configuration.filled()
+        configuration.title = String(localized: "capture.locked.openStore")
+        configuration.baseBackgroundColor = CameraShutterButton.accent
+        configuration.baseForegroundColor = Self.backgroundColor
+        configuration.cornerStyle = .medium
+        let button = UIButton(configuration: configuration)
+        button.titleLabel?.numberOfLines = 0
+        button.titleLabel?.textAlignment = .center
+        button.accessibilityIdentifier = "camera.lockedNotice.openStore"
+        button.addTarget(self, action: #selector(openStoreForPendingCapture), for: .touchUpInside)
+        let buttonHeight = button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
+        buttonHeight.priority = UILayoutPriority(rawValue: 999)
+        buttonHeight.isActive = true
+
+        lockedNotice.axis = .vertical
+        lockedNotice.spacing = 8
+        lockedNotice.isLayoutMarginsRelativeArrangement = true
+        lockedNotice.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 4, leading: 16, bottom: 0, trailing: 16)
+        lockedNotice.addArrangedSubview(label)
+        lockedNotice.addArrangedSubview(button)
+    }
+
+    private func configureCamera() {
+        let preview = filmPreviewView
+        captureSession.setFrameHandler { [weak preview] frame in
+            preview?.enqueue(frame)
         }
-        handleCapturedImage(image)
+        captureSession.setStateHandler { [weak self] state in
+            guard let self, self.sessionRequested, state != .idle else { return }
+            self.sessionState = state
+            self.updateControls()
+        }
+
+        cameraSelection.$selected
+            .sink { [weak preview] spec in preview?.camera = spec }
+            .store(in: &subscriptions)
+
+        let notifications = NotificationCenter.default
+        for name in [UIApplication.didEnterBackgroundNotification, UIApplication.didBecomeActiveNotification] {
+            notifications.publisher(for: name)
+                .sink { [weak self] _ in
+                    self?.refreshSession()
+                    self?.presentFeedbackIfVisible()
+                }
+                .store(in: &subscriptions)
+        }
     }
-}
 
-extension CameraViewController {
+    private func updateOrientation() {
+        guard let interfaceOrientation = view.window?.windowScene?.interfaceOrientation,
+              let orientation = CameraOrientation(interfaceOrientation: interfaceOrientation),
+              orientation != self.orientation else { return }
+        self.orientation = orientation
+        if sessionRequested {
+            captureSession.setOrientation(orientation)
+        }
+    }
 
-    /// 撮れた1枚を現像し、購入ゲートを通してから保存する。撮影経路はここに集約する。
-    func handleCapturedImage(_ image: UIImage) {
-        // シャッターを切った時点の選択で現像する。
-        // 現像中にカルーセルを触られても、出てくる絵はプレビューで見えていたものと一致する。
-        let camera = selectedCamera
+    private func refreshSession() {
+        updateOrientation()
+        let shouldRun = cameraVisible && !sheetPresented && !isReviewing
+            && UIApplication.shared.applicationState != .background
+        guard shouldRun != sessionRequested else { return }
+        sessionRequested = shouldRun
+        sessionState = shouldRun ? .starting : .idle
+        captureSession.setRunning(shouldRun, orientation: orientation)
+        updateControls()
+    }
 
-        // 現像は多段フィルタになったのでメインスレッドから逃がす。
-        // 保存・表示・アルバムのすべてが、この1枚の現像結果を共有する
-        FilmRenderer.shared.render(image, with: camera) { [weak self] developed in
-            guard let self, let developed else { return }
+    private func updateControls() {
+        let isCapturing = shutter.request != nil
+        let reviewing = isReviewing
+        filmPreviewView.isHidden = reviewing || sessionState == .failed || sessionState == .permissionDenied
+        capturedImageView.isHidden = !reviewing
+        carouselHost.view.isHidden = reviewing
+        carouselHost.view.isUserInteractionEnabled = !isCapturing
+        captureButton.isHidden = reviewing
+        captureButton.isEnabled = sessionState == .ready && !isCapturing && !sheetPresented
+        captureButton.setCapturing(isCapturing)
+        settingsButton.isHidden = reviewing
+        settingsButton.isEnabled = !isCapturing
+        photosButton.isEnabled = !isCapturing && !isSaving
+        closeButton.isHidden = !reviewing
+        closeButton.isEnabled = !isSaving
+        savingLabel.isHidden = !isSaving
+        lockedNotice.isHidden = pendingCapture == nil
 
-            // 現像結果は購入の有無にかかわらず必ず見せる。
-            // ゲートを掛けるのは保存だけ（写りを隠したら単品売りにならない）。
-            self.showCaptured(developed)
+        switch sessionState {
+        case .failed:
+            cameraMessage.text = String(localized: "camera.error.unavailable")
+        case .permissionDenied:
+            cameraMessage.text = String(localized: "camera.error.permission")
+        case .idle, .starting, .ready:
+            cameraMessage.text = nil
+        }
+        cameraMessage.isHidden = reviewing || cameraMessage.text == nil
+        if !reviewing, sessionState == .starting {
+            cameraSpinner.startAnimating()
+        } else {
+            cameraSpinner.stopAnimating()
+        }
+    }
 
-            switch CaptureGate.disposition(for: camera, entitlements: self.store) {
-            case .save:
-                self.save(developed, camera: camera)
+    @objc private func takePhoto() {
+        guard sessionRequested, sessionState == .ready, !isReviewing, presentedViewController == nil else { return }
 
-            case .requirePurchase(let id):
-                // 保存はしない。1枚を抱えたまま購入を求める。
-                self.pendingCapture = (developed, camera)
-                self.lockedNoticeView.isHidden = false
-                self.presentCameraStore(highlighting: id)
+        updateOrientation()
+        let request = CameraCaptureRequest(camera: cameraSelection.selected, date: Date(), orientation: orientation)
+        guard shutter.begin(request) else { return }
+
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        updateControls()
+        captureSession.capture(orientation: request.orientation) { [weak self] result in
+            guard let self else { return }
+            switch result {
+            case .success(let image):
+                FilmRenderer.shared.render(image, with: request.camera, capturedAt: request.date) { [weak self] developed in
+                    guard let self, let request = self.shutter.finish() else { return }
+                    guard let developed else {
+                        self.captureFailed()
+                        return
+                    }
+                    self.showReview(developed, request: request)
+                }
+            case .failure(let error):
+                Self.log.error("Capture failed: \(String(describing: error), privacy: .public)")
+                _ = self.shutter.finish()
+                self.captureFailed()
             }
         }
     }
 
-    /// 撮った1枚を確認用に表示する。
-    private func showCaptured(_ image: UIImage) {
+    private func captureFailed() {
+        feedback = .captureFailed
+        updateControls()
+        presentFeedbackIfVisible()
+    }
+
+    private func showReview(_ image: UIImage, request: CameraCaptureRequest) {
         capturedImageView.image = image
-        capturedImageView.isHidden = false
-        captureButton.isHidden = true
-        carouselHost.view.isHidden = true
-        settingsButton.isHidden = true
+        Self.setAspect(image.size.width / image.size.height, for: capturedImageView, constraint: &reviewAspect)
+        refreshSession()
 
-        closeButton.isHidden = false
-        filmPreviewView.isHidden = true
+        switch CaptureGate.disposition(for: request.camera, entitlements: store) {
+        case .save:
+            save(image, request: request)
+        case .requirePurchase(let id):
+            pendingCapture = (image, request)
+            updateControls()
+            presentCameraStore(highlighting: id)
+        }
     }
 
-    /// アプリ内・CoreData・アルバムへ保存する。ここへ来るのは購入済み（または無料）のときだけ。
-    private func save(_ image: UIImage, camera: CameraSpec) {
-        guard let path = saveImageToFileSystem(image: image) else { return }
-
-        // どのカメラで撮ったかを写真ごとに残す（写真一覧でカメラ別に扱えるようにするため）
-        PhotoRepository.shared.insert(name: "", path: path, cameraID: camera.id)
-
-        // 画面に出したものと同じ絵をアルバムへ入れる
-        saveImageToPhotoLibrary(image)
-
-        showSavedMessage()
+    @objc private func closeReview() {
+        guard isReviewing, !isSaving else { return }
+        capturedImageView.image = nil
+        pendingCapture = nil
+        feedback = nil
+        updateControls()
+        refreshSession()
     }
 
-    func showSavedMessage() {
-        let alert = UIAlertController(title: nil, message: String(localized: "Save Photo"), preferredStyle: .alert)
-        present(alert, animated: true, completion: nil)
+    @objc private func openSettings() {
+        guard shutter.request == nil else { return }
+        presentCameraSheet(SettingsView(store: store))
+    }
 
-        // 2秒後にアラートを自動的に閉じる
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-            alert.dismiss(animated: true, completion: nil)
+    @objc private func openPhotosView() {
+        guard shutter.request == nil, !isSaving else { return }
+        let photosView = PhotosView(store: Store(initialState: Photos.State()) { Photos() })
+        presentCameraSheet(photosView)
+    }
+
+    @objc private func openStoreForPendingCapture() {
+        guard let pendingCapture else { return }
+        presentCameraStore(highlighting: pendingCapture.request.camera.id)
+    }
+
+    private func presentCameraStore(highlighting id: CameraID) {
+        let storeView = CameraStoreView(store: store, highlighted: id)
+        presentCameraSheet(storeView) { [weak self] in
+            self?.savePendingCaptureIfUnlocked()
+        }
+    }
+
+    private func savePendingCaptureIfUnlocked() {
+        guard let pendingCapture, store.isUnlocked(pendingCapture.request.camera) else { return }
+        self.pendingCapture = nil
+        save(pendingCapture.image, request: pendingCapture.request)
+    }
+
+    private func presentCameraSheet<Content: View>(_ content: Content, onDismiss: (() -> Void)? = nil) {
+        guard view.window != nil, UIApplication.shared.applicationState == .active,
+              presentedViewController == nil, !sheetPresented else { return }
+        sheetPresented = true
+        refreshSession()
+        updateControls()
+
+        let sheet = CameraSheetHost(rootView: content)
+        sheet.modalPresentationStyle = .pageSheet
+        sheet.sheetPresentationController?.prefersGrabberVisible = true
+        sheet.sheetPresentationController?.prefersEdgeAttachedInCompactHeight = true
+        sheet.onDismiss = { [weak self] in
+            guard let self else { return }
+            self.sheetPresented = false
+            self.refreshSession()
+            self.updateControls()
+            onDismiss?()
+            self.presentFeedbackIfVisible()
+        }
+        present(sheet, animated: true)
+    }
+
+    private func save(_ image: UIImage, request: CameraCaptureRequest) {
+        isSaving = true
+        updateControls()
+        CameraCaptureStorage.shared.save(image, request: request) { [weak self] result in
+            guard let self else { return }
+            self.isSaving = false
+            switch result {
+            case .success:
+                self.feedback = .saved
+            case .failure(let error):
+                Self.log.error("Could not save photo: \(String(describing: error), privacy: .public)")
+                self.feedback = .saveFailed
+            }
+            self.updateControls()
+            self.presentFeedbackIfVisible()
+        }
+    }
+
+    private func presentFeedbackIfVisible() {
+        guard let feedback, view.window != nil, cameraVisible, !sheetPresented,
+              UIApplication.shared.applicationState == .active, presentedViewController == nil else { return }
+        self.feedback = nil
+        switch feedback {
+        case .saved:
+            let alert = UIAlertController(title: nil, message: String(localized: "Save Photo"), preferredStyle: .alert)
+            alert.view.accessibilityIdentifier = "camera.savedAlert"
+            present(alert, animated: true)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak alert] in
+                alert?.dismiss(animated: true)
+            }
+        case .saveFailed:
+            presentError(String(localized: "camera.error.save"))
+        case .captureFailed:
+            presentError(String(localized: "camera.error.capture"))
+        }
+    }
+
+    private func presentError(_ message: String) {
+        let alert = UIAlertController(
+            title: String(localized: "camera.error.title"), message: message, preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: String(localized: "camera.control.ok"), style: .cancel))
+        present(alert, animated: true)
+    }
+
+    private func requestTrackingAuthorization() {
+        guard ATTrackingManager.trackingAuthorizationStatus == .notDetermined else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            ATTrackingManager.requestTrackingAuthorization { _ in }
         }
     }
 }
 
+private final class CameraSheetHost<Content: View>: UIHostingController<Content>, UIAdaptivePresentationControllerDelegate {
+    var onDismiss: (() -> Void)?
 
-
-struct CameraView: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> CameraViewController {
-        return CameraViewController()
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        presentationController?.delegate = self
     }
 
-    func updateUIViewController(_ uiViewController: CameraViewController, context: Context) {
-        // 何もすることはありません
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if isBeingDismissed || presentingViewController == nil {
+            notifyDismissal()
+        }
+    }
+
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        notifyDismissal()
+    }
+
+    private func notifyDismissal() {
+        guard let onDismiss else { return }
+        self.onDismiss = nil
+        DispatchQueue.main.async(execute: onDismiss)
     }
 }
 
+private final class CameraShutterButton: UIButton {
+    static let accent = UIColor(red: 0.96, green: 0.91, blue: 0.79, alpha: 1)
+
+    private let ring = CAShapeLayer()
+    private let disc = CAShapeLayer()
+    private let spinner = UIActivityIndicatorView(style: .medium)
+
+    init() {
+        super.init(frame: .zero)
+        layer.addSublayer(ring)
+        layer.addSublayer(disc)
+        ring.fillColor = UIColor.clear.cgColor
+        ring.lineWidth = 2
+        spinner.color = Self.accent
+        spinner.isUserInteractionEnabled = false
+        addSubview(spinner)
+        updateAppearance()
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override var isEnabled: Bool {
+        didSet { updateAppearance() }
+    }
+
+    override var isHighlighted: Bool {
+        didSet { updateAppearance() }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        ring.frame = bounds
+        ring.path = UIBezierPath(ovalIn: bounds.insetBy(dx: 3, dy: 3)).cgPath
+        disc.frame = bounds
+        disc.path = UIBezierPath(ovalIn: bounds.insetBy(dx: 10, dy: 10)).cgPath
+        spinner.center = CGPoint(x: bounds.midX, y: bounds.midY)
+    }
+
+    func setCapturing(_ capturing: Bool) {
+        if capturing {
+            spinner.startAnimating()
+        } else {
+            spinner.stopAnimating()
+        }
+        updateAppearance()
+    }
+
+    private func updateAppearance() {
+        let opacity: CGFloat = isEnabled || spinner.isAnimating ? 1 : 0.38
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        ring.strokeColor = Self.accent.withAlphaComponent(opacity).cgColor
+        disc.fillColor = Self.accent.withAlphaComponent(isHighlighted ? 0.66 : opacity).cgColor
+        disc.isHidden = spinner.isAnimating
+        CATransaction.commit()
+    }
+}
+
+struct CameraView: View {
+    var body: some View {
+        CameraControllerView()
+            .background(Color(uiColor: CameraViewController.backgroundColor).ignoresSafeArea())
+            .preferredColorScheme(.dark)
+    }
+}
+
+private struct CameraControllerView: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> CameraViewController {
+        CameraViewController()
+    }
+
+    func updateUIViewController(_ viewController: CameraViewController, context: Context) {}
+}
 
 struct CameraView_Previews: PreviewProvider {
     static var previews: some View {

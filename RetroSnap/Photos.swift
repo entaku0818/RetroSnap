@@ -72,10 +72,13 @@ struct PhotosView: View {
             VStack{
                 ScrollView {
                     LazyVGrid(columns: columns, spacing: 20) {
-                        ForEach(store.photos) { photo in
-                            NavigationLink(destination: PhotoDetailView(photo: photo)) {
-                                 PhotoRowView(photo: photo)
-                             }
+                        WithPerceptionTracking {
+                            ForEach(store.photos) { photo in
+                                NavigationLink(destination: PhotoDetailView(photo: photo)) {
+                                    PhotoRowView(photo: photo)
+                                }
+                                .accessibilityIdentifier("photos.thumbnail.\(photo.id.uuidString)")
+                            }
                         }
                     }
                     .padding() // グリッドのパディングを調整
@@ -83,7 +86,7 @@ struct PhotosView: View {
                 // カメラを1台でも買ったら広告は全消し。
                 // 今アプリに広告があるのはこの1箇所だけなので、ここを出さなければ全消しになる。
                 if !purchases.hasAnyPurchase() {
-                    AdmobBannerView().frame(width: .infinity, height: 50)
+                    AdmobBannerView().frame(height: 50).frame(maxWidth: .infinity)
                 }
             }
             .navigationTitle("Photos")

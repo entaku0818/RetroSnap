@@ -20,6 +20,11 @@ final class CameraCarouselUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    override func tearDownWithError() throws {
+        XCUIDevice.shared.orientation = .portrait
     }
 
     func testTappingACameraChangesTheLivePreviewImmediately() throws {
@@ -28,17 +33,25 @@ final class CameraCarouselUITests: XCTestCase {
         dismissTrackingPromptIfPresent()
 
         let chips = cameraChips(in: app)
-        XCTAssertGreaterThanOrEqual(chips.count, 2, "カルーセルにカメラが並んでいない")
+        XCTAssertEqual(chips.count, 8, "カルーセルに既存の8カメラが並んでいない")
 
         let screenshotDirectory = ProcessInfo.processInfo.environment["RETROSNAP_SCREENSHOT_DIR"]
-        var previous: Data?
+        let preview = cameraElement("camera.preview", in: app)
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        var previousPreview: Data?
 
         for chip in chips {
             chip.tap()
-            // 選択の反映は次の映像フレームを待たない設計なので、待つのは描画1回分で足りる。
-            _ = chip.waitForExistence(timeout: 2)
+            XCTAssertTrue(chip.isSelected)
 
             let slug = chip.identifier.replacingOccurrences(of: chipPrefix, with: "")
+            if let previousPreview {
+                let change = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                    preview.screenshot().pngRepresentation != previousPreview
+                }, object: nil)
+                XCTAssertEqual(XCTWaiter.wait(for: [change], timeout: 5), .completed, "\(slug): プレビューが変わらない")
+            }
+            previousPreview = preview.screenshot().pngRepresentation
             let shot = XCUIScreen.main.screenshot()
 
             add(attachment(named: slug, shot: shot))
@@ -47,16 +60,127 @@ final class CameraCarouselUITests: XCTestCase {
                     .appendingPathComponent("camera-\(slug).png")
                 try shot.pngRepresentation.write(to: url)
             }
-
-            // 直前のカメラと同じ絵なら、選択がプレビューに届いていない
-            if let previous {
-                XCTAssertNotEqual(previous, shot.pngRepresentation, "\(slug): プレビューが変わらない")
-            }
-            previous = shot.pngRepresentation
         }
     }
 
+    func testPortraitCaptureIgnoresDoubleTapAndResumesAfterReview() {
+        let app = launchCamera()
+        let shutter = app.buttons["camera.shutter"]
+        let preview = cameraElement("camera.preview", in: app)
+        let review = cameraElement("camera.review", in: app)
+        let close = app.buttons["camera.close"]
+        let earlierPhotos = openPhotoList(in: app)
+
+        let navigationBar = app.navigationBars["Photos"]
+        let dragStart = navigationBar.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
+        let dragEnd = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85))
+        dragStart.press(forDuration: 0.05, thenDragTo: dragEnd)
+        XCTAssertTrue(navigationBar.waitForNonExistence(timeout: 5))
+        waitForShutter(shutter)
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+
+        assertControlsFit(in: app)
+        assertAspectRatio(3.0 / 4.0, for: preview)
+        add(attachment(named: "camera-portrait", shot: XCUIScreen.main.screenshot()))
+        shutter.doubleTap()
+        waitForSavedReview(review, in: app)
+        XCTAssertTrue(close.isHittable)
+        XCTAssertFalse(shutter.isHittable)
+        assertAspectRatio(3.0 / 4.0, for: review)
+        add(attachment(named: "camera-portrait-review", shot: XCUIScreen.main.screenshot()))
+
+        close.tap()
+        waitForShutter(shutter)
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        shutter.tap()
+        waitForSavedReview(review, in: app)
+        close.tap()
+
+        let laterPhotos = openPhotoList(in: app)
+        if let previousLatest = earlierPhotos.first {
+            XCTAssertEqual(laterPhotos.firstIndex(of: previousLatest), 2)
+        } else {
+            XCTAssertEqual(laterPhotos.count, 2)
+        }
+    }
+
+    func testLandscapeCameraKeepsControlsReachableAndShowsAReview() {
+        let app = launchCamera()
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let landscape = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            app.frame.width > app.frame.height
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 8), .completed)
+
+        let preview = cameraElement("camera.preview", in: app)
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        assertControlsFit(in: app)
+        assertAspectRatio(4.0 / 3.0, for: preview)
+        add(attachment(named: "camera-landscape", shot: XCUIScreen.main.screenshot()))
+
+        app.buttons["camera.shutter"].tap()
+        let review = cameraElement("camera.review", in: app)
+        waitForSavedReview(review, in: app)
+        XCTAssertTrue(app.buttons["camera.close"].isHittable)
+        assertAspectRatio(4.0 / 3.0, for: review)
+        add(attachment(named: "camera-landscape-review", shot: XCUIScreen.main.screenshot()))
+    }
+
     // MARK: - 補助
+
+    private func launchCamera() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-ui-testing-skip-photo-library"]
+        app.launch()
+        dismissTrackingPromptIfPresent()
+        waitForShutter(app.buttons["camera.shutter"])
+        return app
+    }
+
+    private func waitForShutter(_ shutter: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND enabled == true"), object: shutter)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 8), .completed, file: file, line: line)
+    }
+
+    private func assertControlsFit(in app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
+        let identifiers = ["camera.settings", "camera.photos", "camera.shutter"]
+        let controls = identifiers.map { app.buttons[$0] }
+        for control in controls {
+            XCTAssertTrue(control.isHittable, control.identifier, file: file, line: line)
+            XCTAssertGreaterThanOrEqual(control.frame.width, 44, control.identifier, file: file, line: line)
+            XCTAssertGreaterThanOrEqual(control.frame.height, 44, control.identifier, file: file, line: line)
+            XCTAssertTrue(app.frame.contains(control.frame), control.identifier, file: file, line: line)
+        }
+        XCTAssertFalse(controls[0].frame.intersects(controls[1].frame), file: file, line: line)
+        XCTAssertFalse(controls[0].frame.intersects(controls[2].frame), file: file, line: line)
+        XCTAssertFalse(controls[1].frame.intersects(controls[2].frame), file: file, line: line)
+    }
+
+    private func openPhotoList(in app: XCUIApplication) -> [String] {
+        app.buttons["camera.photos"].tap()
+        XCTAssertTrue(app.navigationBars["Photos"].waitForExistence(timeout: 5))
+        let thumbnail = NSPredicate(format: "identifier BEGINSWITH %@", "photos.thumbnail.")
+        return app.buttons.matching(thumbnail).allElementsBoundByIndex.map(\.identifier)
+    }
+
+    private func waitForSavedReview(_ review: XCUIElement, in app: XCUIApplication) {
+        let saved = app.alerts.containing(.staticText, identifier: "Saved in RetroSnap").firstMatch
+        XCTAssertTrue(saved.waitForExistence(timeout: 10))
+        XCTAssertTrue(saved.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+    }
+
+    private func cameraElement(_ identifier: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    private func assertAspectRatio(_ expected: CGFloat, for element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        let ratioMatches = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            let frame = element.frame
+            return frame.height > 0 && abs(frame.width / frame.height - expected) < 0.025
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [ratioMatches], timeout: 5), .completed, element.identifier, file: file, line: line)
+    }
 
     private func cameraChips(in app: XCUIApplication) -> [XCUIElement] {
         let predicate = NSPredicate(format: "identifier BEGINSWITH %@", chipPrefix)

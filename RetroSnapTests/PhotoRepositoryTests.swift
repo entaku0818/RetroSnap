@@ -9,6 +9,7 @@
 //
 
 import CoreData
+import UIKit
 import XCTest
 @testable import RetroSnap
 
@@ -146,5 +147,79 @@ final class PhotoRepositoryTests: XCTestCase {
     private func previousModel() throws -> NSManagedObjectModel {
         let url = try modelBundle().appendingPathComponent("Photo.mom")
         return try XCTUnwrap(NSManagedObjectModel(contentsOf: url), "旧モデル Photo.mom を読めない")
+    }
+}
+
+final class CameraCaptureStorageTests: XCTestCase {
+
+    func testSavedFileAndRepositoryUseTheCapturedImageCameraAndDate() throws {
+        let directory = try makeDirectory()
+        let repository = PhotoRepository(inMemory: true)
+        let storage = CameraCaptureStorage(directory: directory, repository: repository, copyToPhotos: false)
+        let image = makeImage()
+        let today = Date(timeIntervalSince1970: 1_795_800_000)
+        let newer = expectation(description: "newer capture saved")
+        let older = expectation(description: "older capture saved")
+        var newPath: URL?
+        var oldPath: URL?
+
+        storage.save(image, request: CameraCaptureRequest(camera: .sunsetFade, date: today, orientation: .landscapeRight)) { result in
+            XCTAssertTrue(Thread.isMainThread)
+            newPath = try? result.get()
+            newer.fulfill()
+        }
+        storage.save(image, request: CameraCaptureRequest(camera: .plain70, date: today.addingTimeInterval(-60), orientation: .landscapeRight)) { result in
+            oldPath = try? result.get()
+            older.fulfill()
+        }
+        wait(for: [newer, older], timeout: 5)
+
+        let paths = try [XCTUnwrap(newPath), XCTUnwrap(oldPath)]
+        let photos = repository.fetchAllPhotos()
+        XCTAssertEqual(photos.map(\.imageURL), paths, "The gallery must sort by shutter time even when writes finish in a different order")
+        XCTAssertEqual(photos.compactMap(\.cameraID), [CameraSpec.sunsetFade.id, CameraSpec.plain70.id])
+
+        let imageData = try XCTUnwrap(image.pngData())
+        for path in paths {
+            XCTAssertEqual(try Data(contentsOf: path), imageData)
+            let storedImage = try XCTUnwrap(UIImage(contentsOfFile: path.path))
+            XCTAssertEqual(storedImage.size, image.size)
+            XCTAssertEqual(storedImage.imageOrientation, .up)
+        }
+    }
+
+    func testFailedLocalWriteLeavesNoGalleryEntry() throws {
+        let missingDirectory = try makeDirectory().appendingPathComponent("missing", isDirectory: true)
+        let repository = PhotoRepository(inMemory: true)
+        let storage = CameraCaptureStorage(directory: missingDirectory, repository: repository, copyToPhotos: false)
+        let reportedFailure = expectation(description: "write error reported")
+        let request = CameraCaptureRequest(camera: .plain70, date: Date(), orientation: .portrait)
+
+        storage.save(makeImage(), request: request) { result in
+            if case .success = result {
+                XCTFail("A missing destination directory should report a write error")
+            }
+            reportedFailure.fulfill()
+        }
+        wait(for: [reportedFailure], timeout: 5)
+
+        XCTAssertTrue(repository.fetchAllPhotos().isEmpty)
+    }
+
+    private func makeDirectory() throws -> URL {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        addTeardownBlock { try FileManager.default.removeItem(at: directory) }
+        return directory
+    }
+
+    private func makeImage() -> UIImage {
+        let size = CGSize(width: 48, height: 36)
+        let format = UIGraphicsImageRendererFormat.default()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { context in
+            UIColor.orange.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+        }
     }
 }

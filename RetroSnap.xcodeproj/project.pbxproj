@@ -20,6 +20,8 @@
 		61965ABF2AD270AD00A91BA7 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 61965ABE2AD270AD00A91BA7 /* GoogleMobileAds */; };
 		61CA7F032BF0000600C3994D /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 61CA7F022BF0000600C3994D /* RevenueCat */; };
 		61BA08222AC7D98B0086E3C8 /* RetroSnapApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61BA08212AC7D98B0086E3C8 /* RetroSnapApp.swift */; };
+		2477DC8867984DD7A5EDA6A9 /* CameraCaptureSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC805E2C7344AB99C2E8731 /* CameraCaptureSession.swift */; };
+		73AD691D694349BCA02CEACA /* CameraCaptureStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD2B29BE51E24DFDB14EF5EB /* CameraCaptureStorage.swift */; };
 		61CA7A022BF0000100C3994D /* CameraSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61CA7A012BF0000100C3994D /* CameraSpec.swift */; };
 		61CA7A042BF0000100C3994D /* CameraCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61CA7A032BF0000100C3994D /* CameraCatalog.swift */; };
 		61CA7A062BF0000100C3994D /* FilmRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61CA7A052BF0000100C3994D /* FilmRenderer.swift */; };
@@ -94,6 +96,8 @@
 		A10B20261026000000000001 /* StoreLocalizationScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreLocalizationScreenshotTests.swift; sourceTree = "<group>"; };
 		61BA084B2AC7E1130086E3C8 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
 		61BA084D2AC7EA5D0086E3C8 /* Image+extention.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Image+extention.swift"; sourceTree = "<group>"; };
+		5AC805E2C7344AB99C2E8731 /* CameraCaptureSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCaptureSession.swift; sourceTree = "<group>"; };
+		DD2B29BE51E24DFDB14EF5EB /* CameraCaptureStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCaptureStorage.swift; sourceTree = "<group>"; };
 		61CA7A012BF0000100C3994D /* CameraSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSpec.swift; sourceTree = "<group>"; };
 		61CA7A032BF0000100C3994D /* CameraCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCatalog.swift; sourceTree = "<group>"; };
 		61CA7A052BF0000100C3994D /* FilmRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilmRenderer.swift; sourceTree = "<group>"; };
@@ -163,6 +167,8 @@
 		61CA7A002BF0000100C3994D /* Camera */ = {
 			isa = PBXGroup;
 			children = (
+				5AC805E2C7344AB99C2E8731 /* CameraCaptureSession.swift */,
+				DD2B29BE51E24DFDB14EF5EB /* CameraCaptureStorage.swift */,
 				61CA7A012BF0000100C3994D /* CameraSpec.swift */,
 				61CA7A032BF0000100C3994D /* CameraCatalog.swift */,
 				61CA7A052BF0000100C3994D /* FilmRenderer.swift */,
@@ -424,6 +430,8 @@
 			files = (
 				61965ABA2AD2618800A91BA7 /* Photo.swift in Sources */,
 				61BA084E2AC7EA5D0086E3C8 /* Image+extention.swift in Sources */,
+				2477DC8867984DD7A5EDA6A9 /* CameraCaptureSession.swift in Sources */,
+				73AD691D694349BCA02CEACA /* CameraCaptureStorage.swift in Sources */,
 				61CA7A022BF0000100C3994D /* CameraSpec.swift in Sources */,
 				61CA7A042BF0000100C3994D /* CameraCatalog.swift in Sources */,
 				61CA7A062BF0000100C3994D /* FilmRenderer.swift in Sources */,

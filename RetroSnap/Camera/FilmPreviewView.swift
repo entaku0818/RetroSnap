@@ -21,7 +21,7 @@ final class FilmPreviewView: UIView {
     /// 現像はメインスレッドから逃がす。プレビューは1フレームごとにここを通る。
     private let renderQueue = DispatchQueue(label: "com.entaku.RetroSnap.FilmPreview", qos: .userInitiated)
 
-    /// `_camera` と `isRendering` を守る。どちらもメインと renderQueue の両方から触る。
+    /// Protect the selected preset and the newest frame waiting for the render queue.
     private let lock = NSLock()
 
     // MARK: - 状態
@@ -40,12 +40,15 @@ final class FilmPreviewView: UIView {
         }
     }
 
-    /// 現像が追いつかない間に届いたフレームは捨てる。
+    /// Keep only the newest frame while rendering, including a one-off simulator rotation frame.
+    private var pendingFrame: CIImage?
     private var isRendering = false
 
     /// renderQueue の上でだけ触る。
     private var latestFrame: CIImage?
     private var targetPixelWidth: CGFloat = 0
+    private var displayedAspect: CGFloat?
+    var onAspectChange: ((CGFloat) -> Void)?
 
     // MARK: - 初期化
 
@@ -55,7 +58,7 @@ final class FilmPreviewView: UIView {
         super.init(frame: .zero)
 
         backgroundColor = .black
-        layer.contentsGravity = .resizeAspectFill
+        layer.contentsGravity = .resizeAspect
         layer.masksToBounds = true
     }
 
@@ -79,20 +82,28 @@ final class FilmPreviewView: UIView {
 
     /// 1フレーム分の映像を現像して表示する。カメラの映像出力キューから呼ぶ。
     func enqueue(_ frame: CIImage) {
-        lock.lock()
-        if isRendering {
-            lock.unlock()
-            return
+        let shouldSchedule = lock.withLock {
+            pendingFrame = frame
+            guard !isRendering else { return false }
+            isRendering = true
+            return true
         }
-        isRendering = true
-        lock.unlock()
+        if shouldSchedule {
+            renderQueue.async { [weak self] in self?.renderPendingFrame() }
+        }
+    }
 
-        renderQueue.async { [weak self] in
-            guard let self else { return }
-            self.latestFrame = frame
-            self.renderLatestFrame()
-            self.lock.withLock { self.isRendering = false }
+    private func renderPendingFrame() {
+        let frame = lock.withLock {
+            let frame = pendingFrame
+            pendingFrame = nil
+            isRendering = frame != nil
+            return frame
         }
+        guard let frame else { return }
+        latestFrame = frame
+        autoreleasepool { renderLatestFrame() }
+        renderQueue.async { [weak self] in self?.renderPendingFrame() }
     }
 
     // MARK: - 現像
@@ -117,6 +128,11 @@ final class FilmPreviewView: UIView {
     }
 
     private func show(_ image: CGImage) {
+        let aspect = CGFloat(image.width) / CGFloat(image.height)
+        if displayedAspect.map({ abs($0 - aspect) > 0.002 }) ?? true {
+            displayedAspect = aspect
+            onAspectChange?(aspect)
+        }
         // 暗黙アニメーションが入るとフレームごとにクロスフェードして残像に見える。
         CATransaction.begin()
         CATransaction.setDisableActions(true)

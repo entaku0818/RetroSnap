@@ -7,6 +7,7 @@
 //  - 選択が壊れた状態にならないこと
 //
 
+import AVFoundation
 import CoreImage
 import UIKit
 import XCTest
@@ -121,5 +122,152 @@ final class CameraSelectionTests: XCTestCase {
 
     func testDevelopRejectsAnEmptyImage() {
         XCTAssertNil(FilmRenderer().develop(CIImage.empty(), with: CameraCatalog.default))
+    }
+}
+
+final class CameraCaptureSettingsTests: XCTestCase {
+
+    func testUsesAnExactSupportedDimensionNearTwelveMegapixels() throws {
+        let supported = [
+            CMVideoDimensions(width: 8064, height: 6048),
+            CMVideoDimensions(width: 4032, height: 3024),
+            CMVideoDimensions(width: 1920, height: 1440),
+            CMVideoDimensions(width: 5712, height: 4284),
+        ]
+
+        let dimensions = try XCTUnwrap(CameraPhotoQuality.preferredDimensions(from: supported))
+
+        XCTAssertEqual(dimensions.width, 4032)
+        XCTAssertEqual(dimensions.height, 3024)
+    }
+
+    func testUsesTheBestAvailableSizeWhenTwelveMegapixelsIsUnavailable() throws {
+        let smaller = [CMVideoDimensions(width: 1920, height: 1440), CMVideoDimensions(width: 3200, height: 2400)]
+        let larger = [CMVideoDimensions(width: 8064, height: 6048), CMVideoDimensions(width: 5712, height: 4284)]
+
+        let largestUnderBudget = try XCTUnwrap(CameraPhotoQuality.preferredDimensions(from: smaller))
+        let leastOverBudget = try XCTUnwrap(CameraPhotoQuality.preferredDimensions(from: larger))
+
+        XCTAssertEqual(largestUnderBudget.width, 3200)
+        XCTAssertEqual(largestUnderBudget.height, 2400)
+        XCTAssertEqual(leastOverBudget.width, 5712)
+        XCTAssertEqual(leastOverBudget.height, 4284)
+        XCTAssertNil(CameraPhotoQuality.preferredDimensions(from: []))
+        XCTAssertNil(CameraPhotoQuality.preferredDimensions(from: [CMVideoDimensions(width: 0, height: 2000)]))
+    }
+
+    func testPhotoSettingsHonorOutputDimensionAndQualityLimits() {
+        let limit = CMVideoDimensions(width: 4032, height: 3024)
+        let settings = CameraPhotoQuality.makeSettings(dimensions: limit, maximumPriority: .quality)
+
+        XCTAssertEqual(settings.maxPhotoDimensions.width, limit.width)
+        XCTAssertEqual(settings.maxPhotoDimensions.height, limit.height)
+        XCTAssertEqual(settings.photoQualityPrioritization, .quality)
+
+        let fallback = CameraPhotoQuality.makeSettings(dimensions: nil, maximumPriority: .speed)
+        let defaults = AVCapturePhotoSettings()
+        XCTAssertEqual(fallback.maxPhotoDimensions.width, defaults.maxPhotoDimensions.width)
+        XCTAssertEqual(fallback.maxPhotoDimensions.height, defaults.maxPhotoDimensions.height)
+        XCTAssertEqual(fallback.photoQualityPrioritization, .speed)
+        XCTAssertEqual(
+            CameraPhotoQuality.makeSettings(dimensions: nil, maximumPriority: .balanced).photoQualityPrioritization,
+            .balanced
+        )
+    }
+
+    func testInterfaceOrientationMapsToModernRotationAndLegacyVideoOrientation() throws {
+        let expectations: [(UIInterfaceOrientation, CGFloat, AVCaptureVideoOrientation)] = [
+            (.portrait, 90, .portrait),
+            (.portraitUpsideDown, 270, .portraitUpsideDown),
+            (.landscapeLeft, 180, .landscapeLeft),
+            (.landscapeRight, 0, .landscapeRight),
+        ]
+
+        for (interfaceOrientation, angle, legacyOrientation) in expectations {
+            let orientation = try XCTUnwrap(CameraOrientation(interfaceOrientation: interfaceOrientation))
+            XCTAssertEqual(orientation.rotationAngle, angle)
+            XCTAssertEqual(orientation.legacyVideoOrientation, legacyOrientation)
+        }
+        XCTAssertNil(CameraOrientation(interfaceOrientation: .unknown))
+    }
+
+    func testPreviewCroppingPreservesCompositionInBothOrientations() {
+        let photo = CMVideoDimensions(width: 4032, height: 3024)
+        let portraitRatio = CameraFraming.photoAspectRatio(dimensions: photo, orientation: .portrait)
+        let landscapeRatio = CameraFraming.photoAspectRatio(dimensions: photo, orientation: .landscapeLeft)
+        let portraitVideo = CGRect(x: 10, y: 20, width: 1080, height: 1920)
+        let landscapeVideo = CGRect(x: -20, y: 10, width: 1920, height: 1080)
+
+        XCTAssertEqual(portraitRatio, 3.0 / 4.0, accuracy: 0.0001)
+        XCTAssertEqual(landscapeRatio, 4.0 / 3.0, accuracy: 0.0001)
+        XCTAssertEqual(
+            CameraFraming.centerCrop(in: portraitVideo, aspectRatio: portraitRatio),
+            CGRect(x: 10, y: 260, width: 1080, height: 1440)
+        )
+        XCTAssertEqual(
+            CameraFraming.centerCrop(in: landscapeVideo, aspectRatio: landscapeRatio),
+            CGRect(x: 220, y: 10, width: 1440, height: 1080)
+        )
+        XCTAssertEqual(CameraFraming.centerCrop(in: portraitVideo, aspectRatio: 0), portraitVideo)
+    }
+}
+
+final class CameraShutterTests: XCTestCase {
+
+    func testShutterKeepsTheFirstCameraDateAndOrientationUntilCompletion() throws {
+        var shutter = CameraShutter()
+        let selection = CameraSelection(selected: .dateStamp98)
+        let firstDate = Date(timeIntervalSince1970: 1_795_800_000)
+        let first = CameraCaptureRequest(camera: selection.selected, date: firstDate, orientation: .landscapeLeft)
+
+        XCTAssertTrue(shutter.begin(first))
+        selection.selected = .plain70
+        let next = CameraCaptureRequest(
+            camera: selection.selected,
+            date: firstDate.addingTimeInterval(24 * 60 * 60),
+            orientation: .portrait
+        )
+        XCTAssertFalse(shutter.begin(next))
+
+        let completed = try XCTUnwrap(shutter.finish())
+        XCTAssertEqual(completed.camera, .dateStamp98)
+        XCTAssertEqual(completed.date, firstDate)
+        XCTAssertEqual(completed.orientation, .landscapeLeft)
+        XCTAssertNil(shutter.finish())
+        XCTAssertTrue(shutter.begin(next))
+        XCTAssertEqual(shutter.finish()?.camera, .plain70)
+    }
+}
+
+final class CameraLayoutTests: XCTestCase {
+    @MainActor
+    func testCompactPortraitKeepsControlsInsideCameraBounds() async throws {
+        let controller = CameraViewController()
+        let camera = try XCTUnwrap(controller.view)
+        camera.frame = CGRect(x: 0, y: 0, width: 320, height: 568)
+        camera.setNeedsLayout()
+        camera.layoutIfNeeded()
+
+        let identifiers = ["camera.settings", "camera.shutter", "camera.photos"]
+        let frames = try identifiers.map { id in
+            let control = try XCTUnwrap(descendant(in: camera, identifier: id), id)
+            let frame = control.convert(control.bounds, to: camera)
+            XCTAssertTrue(camera.bounds.contains(frame), id)
+            XCTAssertGreaterThanOrEqual(frame.width, 44, id)
+            XCTAssertGreaterThanOrEqual(frame.height, 44, id)
+            return frame
+        }
+        XCTAssertLessThanOrEqual(frames[0].maxX, frames[1].minX)
+        XCTAssertLessThanOrEqual(frames[1].maxX, frames[2].minX)
+
+        let preview = try XCTUnwrap(descendant(in: camera, identifier: "camera.preview"))
+        XCTAssertGreaterThan(preview.bounds.height, 0)
+        XCTAssertEqual(preview.bounds.width, preview.bounds.height * 0.75, accuracy: 0.5)
+    }
+
+    @MainActor
+    private func descendant(in view: UIView, identifier: String) -> UIView? {
+        if view.accessibilityIdentifier == identifier { return view }
+        return view.subviews.lazy.compactMap { self.descendant(in: $0, identifier: identifier) }.first
     }
 }

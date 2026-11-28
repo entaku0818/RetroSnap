@@ -43,7 +43,7 @@ final class FilmRenderer {
         completion: @escaping (UIImage?) -> Void
     ) {
         queue.async { [weak self] in
-            let result = self?.render(image, with: spec, capturedAt: capturedAt)
+            let result = autoreleasepool { self?.render(image, with: spec, capturedAt: capturedAt) }
             DispatchQueue.main.async { completion(result) }
         }
     }
@@ -55,9 +55,8 @@ final class FilmRenderer {
         // 以前は保存パスが `sepiaTone()` だけ、表示パスが `sepiaTone()?.orientedImage(...)` で、
         // 保存された画像と画面に出た画像の向きが食い違っていた。
         // ここで入力を .up に正規化し、保存・表示・アルバムのすべてが同じ1枚を使う。
-        guard let source = image.normalizedUp().cgImage else { return nil }
-
-        guard let developed = develop(CIImage(cgImage: source), with: spec, capturedAt: capturedAt),
+        guard let source = image.orientedCIImage,
+              let developed = develop(source, with: spec, capturedAt: capturedAt),
               let rendered = context.createCGImage(developed, from: developed.extent) else { return nil }
         return UIImage(cgImage: rendered, scale: image.scale, orientation: .up)
     }

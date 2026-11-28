@@ -5,25 +5,19 @@
 //  Created by 遠藤拓弥 on 8.10.2023.
 //
 
-import Foundation
-
-import Foundation
 import CoreData
+import Foundation
 
 class PhotoRepository: NSObject {
 
     static let shared = PhotoRepository()
 
-    let container: NSPersistentContainer
-    var managedContext: NSManagedObjectContext
-    var entity: NSEntityDescription?
-
-    let entityName: String = "PhotoData"
+    private let container: NSPersistentContainer
 
     /// - Parameter inMemory: true でディスクに触らない一時ストアを使う（テスト用）。
     init(inMemory: Bool = false) {
 
-        container = NSPersistentContainer(name: entityName)
+        container = NSPersistentContainer(name: "PhotoData")
 
         if inMemory {
             container.persistentStoreDescriptions = [NSPersistentStoreDescription(url: URL(fileURLWithPath: "/dev/null"))]
@@ -55,11 +49,6 @@ class PhotoRepository: NSObject {
             }
         })
         container.viewContext.automaticallyMergesChangesFromParent = true
-
-        self.managedContext = container.viewContext
-        if let localEntity = NSEntityDescription.entity(forEntityName: entityName, in: managedContext) {
-            self.entity = localEntity
-        }
     }
 
     /// - Parameter cameraID: 撮影に使ったカメラ。
@@ -69,20 +58,38 @@ class PhotoRepository: NSObject {
     ///   「不明」は nil のまま残し、表示側が必要なときだけ `CameraCatalog.camera(forSlug:)` で
     ///   既定へ寄せる（＝寄せるかどうかを読み手が選べる）。
     func insert(name: String, path: URL, cameraID: CameraID? = nil) {
-        if let photo = NSManagedObject(entity: self.entity!, insertInto: managedContext) as? PhotoData {
+        do {
+            try insert(name: name, path: path, cameraID: cameraID, capturedAt: Date(), into: container.viewContext)
+        } catch {
+            print(error.localizedDescription)
+        }
+    }
 
+    func insertCapture(path: URL, cameraID: CameraID, capturedAt: Date) throws {
+        try insert(name: "", path: path, cameraID: cameraID, capturedAt: capturedAt, into: container.newBackgroundContext())
+    }
+
+    private func insert(
+        name: String,
+        path: URL,
+        cameraID: CameraID?,
+        capturedAt: Date,
+        into context: NSManagedObjectContext
+    ) throws {
+        try context.performAndWait {
+            let photo = PhotoData(context: context)
             photo.id = UUID()
             photo.name = name
             photo.path = path
             photo.cameraID = cameraID?.rawValue
-            photo.createdAt = Date()
+            photo.createdAt = capturedAt
             photo.updatedAt = Date()
 
-
             do {
-                try managedContext.save()
-            } catch let error {
-                print(error.localizedDescription)
+                try context.save()
+            } catch {
+                context.delete(photo)
+                throw error
             }
         }
     }
@@ -95,7 +102,7 @@ class PhotoRepository: NSObject {
         fetchRequest.sortDescriptors = [sortDescriptor]
 
         do {
-            let coreDataPhotos = try managedContext.fetch(fetchRequest)
+            let coreDataPhotos = try container.viewContext.fetch(fetchRequest)
             return coreDataPhotos.compactMap { Photos.Photo(from: $0) }
         } catch let error {
             print(error.localizedDescription)

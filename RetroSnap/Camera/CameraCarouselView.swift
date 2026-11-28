@@ -44,28 +44,27 @@ struct CameraCarouselView: View {
     @ObservedObject var store: StoreClient
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 5) {
             caption
             strip
         }
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     /// 選択中のカメラの説明。切替の結果が言葉でも分かるようにする。
     private var caption: some View {
         Text(LocalizedStringKey(selection.selected.taglineKey))
             .font(.footnote)
-            .foregroundColor(.white.opacity(0.85))
+            .foregroundStyle(.white.opacity(0.74))
             .lineLimit(1)
-            .minimumScaleFactor(0.7)
-            .padding(.horizontal, 24)
-            .shadow(radius: 3)
-            .animation(.easeInOut(duration: 0.15), value: selection.selected.id)
+            .minimumScaleFactor(0.8)
+            .padding(.horizontal, 12)
     }
 
     private var strip: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     ForEach(selection.cameras) { spec in
                         CameraChip(
                             spec: spec,
@@ -80,8 +79,7 @@ struct CameraCarouselView: View {
                         .id(spec.id)
                     }
                 }
-                .padding(.horizontal, 24)
-                .padding(.vertical, 4)
+                .padding(.horizontal, 14)
             }
             .onAppear {
                 proxy.scrollTo(selection.selected.id, anchor: .center)
@@ -109,30 +107,36 @@ private struct CameraChip: View {
     let onTap: () -> Void
 
     var body: some View {
+        let selectedColor = Color(red: 0.96, green: 0.91, blue: 0.79)
         Button(action: onTap) {
-            HStack(spacing: 5) {
-                if isLocked {
-                    Image(systemName: "lock.fill")
-                        .font(.caption2)
-                }
+            Label {
                 Text(LocalizedStringKey(spec.displayNameKey))
+            } icon: {
+                if isLocked || isSelected {
+                    Image(systemName: isLocked ? "lock.fill" : "checkmark")
+                        .font(.caption2.weight(.semibold))
+                        .accessibilityHidden(true)
+                }
             }
-                .font(.subheadline.weight(isSelected ? .bold : .regular))
-                .foregroundColor(isSelected ? .black : .white)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(isSelected ? Color(white: 0.10) : .white.opacity(0.89))
                 .lineLimit(1)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 9)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
                 .background(
                     Capsule()
-                        .fill(isSelected ? Color.white : Color.white.opacity(0.16))
+                        .fill(isSelected ? selectedColor : .white.opacity(0.04))
                 )
                 .overlay(
                     Capsule()
-                        .stroke(Color.white.opacity(isSelected ? 0 : 0.5), lineWidth: 1)
+                        .strokeBorder(.white.opacity(isSelected ? 0 : 0.16), lineWidth: 1)
                 )
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+        .accessibilityHint(isLocked ? Text("store.locked") : Text(""))
         // UI テストからの指定に使う。ここも slug 由来なので、カメラ名を別途書き足す必要はない。
         .accessibilityIdentifier(Self.identifier(for: spec))
     }

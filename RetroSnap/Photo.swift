@@ -20,9 +20,8 @@ struct PhotoDetailView: View {
                 // ここで向きを補正する必要はない（診断レポート §11-#2 / #3）
                 Image(uiImage: uiImage)
                     .resizable()
-                    .scaledToFill()
-                    .frame(width: .infinity, height: .infinity)
-                    .clipped()
+                    .scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             } else {
                 ProgressView()
