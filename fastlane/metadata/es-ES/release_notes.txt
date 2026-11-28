@@ -1,1 +1,1 @@
-Añadimos coreano, alemán, francés y español. La app ahora está disponible en seis idiomas, incluidos japonés e inglés.
+Mejoramos la calidad de las capturas y los controles de la cámara. Explora tus fotos con más fluidez, comparte el archivo guardado y crea un icono para la pantalla de inicio a partir de una foto.

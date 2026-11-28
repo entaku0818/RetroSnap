@@ -1,1 +1,1 @@
-Added Korean, German, French, and Spanish. The app now supports six languages, including Japanese and English.
+Improved photo capture quality and camera controls. Browse your photos more smoothly, share the original saved image, and create a Home Screen icon from a photo.
