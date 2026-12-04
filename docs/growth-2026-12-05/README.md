@@ -34,4 +34,3 @@ build14の暗号化申告は公開build13のfalseとアプリコード同一を�
 未確認: ASC画面の目視。親リードのChromeは本人ログイン待ちのため、この担当ではAPI確認のみ。公開は未実施。審査後は手動リリースであり、KW効果の観測も未開始。
 
 検証: Release archive成功、App Store export成功、IPA内CFBundleShortVersionString=0.3.7 / CFBundleVersion=14 / bundleID一致、upload成功、ASC build14 VALID、KW一致・非対象掲載情報一致・全6言語画像順checksum一致、git diff --check成功。アプリコードの変更はなく、既存Swift6 actor隔離・未割当AppIcon画像の警告は範囲外のため残した。
-
