@@ -1,0 +1,350 @@
+{
+  "version": {
+    "type": "appStoreVersions",
+    "id": "90582ac8-8399-43a8-b976-5052786515fe",
+    "attributes": {
+      "platform": "IOS",
+      "versionString": "0.3.7",
+      "appStoreState": "PREPARE_FOR_SUBMISSION",
+      "appVersionState": "PREPARE_FOR_SUBMISSION",
+      "copyright": "Takuya Endo",
+      "reviewType": "APP_STORE",
+      "releaseType": "MANUAL",
+      "earliestReleaseDate": null,
+      "usesIdfa": null,
+      "downloadable": true,
+      "createdDate": "2026-12-04T08:22:31-08:00"
+    },
+    "relationships": {
+      "appStoreVersionLocalizations": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/appStoreVersionLocalizations",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/appStoreVersionLocalizations"
+        }
+      },
+      "build": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/build",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/build"
+        }
+      },
+      "appStoreVersionPhasedRelease": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/appStoreVersionPhasedRelease",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/appStoreVersionPhasedRelease"
+        }
+      },
+      "gameCenterAppVersion": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/gameCenterAppVersion",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/gameCenterAppVersion"
+        }
+      },
+      "routingAppCoverage": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/routingAppCoverage",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/routingAppCoverage"
+        }
+      },
+      "appStoreReviewDetail": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/appStoreReviewDetail",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/appStoreReviewDetail"
+        }
+      },
+      "appStoreVersionSubmission": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/appStoreVersionSubmission",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/appStoreVersionSubmission"
+        }
+      },
+      "appClipDefaultExperience": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/appClipDefaultExperience",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/appClipDefaultExperience"
+        }
+      },
+      "appStoreVersionExperiments": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/appStoreVersionExperiments",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/appStoreVersionExperiments"
+        }
+      },
+      "appStoreVersionExperimentsV2": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/appStoreVersionExperimentsV2",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/appStoreVersionExperimentsV2"
+        }
+      },
+      "customerReviews": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/customerReviews",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/customerReviews"
+        }
+      },
+      "alternativeDistributionPackage": {
+        "links": {
+          "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/relationships/alternativeDistributionPackage",
+          "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe/alternativeDistributionPackage"
+        }
+      }
+    },
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/90582ac8-8399-43a8-b976-5052786515fe"
+    }
+  },
+  "localizations": [
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac",
+      "attributes": {
+        "description": "カフェのひとときも、旅先の景色も、撮るだけで懐かしい1枚に。\nフィルム風から平成デジカメ風まで、8台のレトロカメラを切り替えて撮影。まずは無料の3台で、好みの写りを見つけてください。\n\n■ 無料で撮影・保存できる3台\n・プレーン70：ほんのり色褪せた、やさしいフィルム風の色\n・サンセットフェード：夕暮れに似合う、暖かなオレンジ\n・平成デジカメ：白く明るいハイライトと、少し粗い2000年代のデジカメ風\n\n■ もっと選べる5台の買い切りカメラ\n・白黒フィルム：明暗のコントラストと粒子を楽しむモノクロ写真\n・淡色フィルム：人物やカフェを、明るくやわらかな色に\n・ナイトネオン：青い影とにじむ光で、夜の街を印象的に\n・トイプラスチック：光漏れと周辺減光で、トイカメラ風に\n・デートスタンプ98：写真の右下に日付を焼き込む、90年代のスナップ風\n\n■ 買う前に、写りを確認\n8台すべてのライブプレビューを無料で見比べられます。有料カメラで撮影した写真の保存には、そのカメラの購入が必要です。\n購入はカメラごとの買い切り。サブスクリプションはありません。購入済みのカメラは、設定の「購入を復元」から復元できます。\n\n■ 選んで、撮って、見返す\n好みのカメラを選んでシャッターを押すだけ。撮影時に色や質感が付き、あとから細かく調整する手間はありません。\n撮った写真は「写真」アプリにも保存。アプリ内ギャラリーで見返したり、標準の共有メニューからシェアしたりできます。\n\n既存の写真を読み込んで加工するアプリではなく、その場で撮影を楽しむカメラアプリです。",
+        "locale": "ja",
+        "keywords": "トイ,光漏れ,ネオン,ヴィンテージ,セピア,粒子,スナップ,Y2K",
+        "marketingUrl": "https://retrosnap-entaku.web.app",
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "撮影画質とカメラの操作性を改善しました。写真一覧の表示を軽くし、保存した写真をそのまま共有できるようにしました。写真からホーム画面用のアイコン画像も作れます。"
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/9fe1fcf0-f4d6-427e-b49a-0b3413eb6dac"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "8af25c4b-12bc-4db4-94c3-6b9e6231855c",
+      "attributes": {
+        "description": "카페의 순간과 여행 풍경을 레트로 감성으로 촬영하세요. 필름풍부터 Y2K 디카 스타일까지 8가지 카메라를 실시간으로 비교할 수 있습니다.\n\nPlain 70, Sunset Fade, Y2K Digicam 3가지 카메라로 무료 촬영 및 저장이 가능합니다. 흑백, 파스텔, 네온, 토이 카메라, 날짜 스탬프 스타일은 각각 일회성 구매로 이용할 수 있습니다. 모든 카메라를 구매 전에 미리 볼 수 있으며, 유료 카메라로 촬영한 사진을 저장하려면 해당 카메라를 구매해야 합니다. 구독은 없습니다. 설정에서 구매를 복원할 수 있습니다.\n\n카메라를 고르고 촬영하면 색감과 질감이 바로 적용됩니다. 사진 보관함에 저장하고 앱 갤러리에서 다시 보거나 공유하세요. 기존 사진을 불러와 보정하는 기능이 아닌, 새로운 사진을 촬영하는 카메라입니다.",
+        "locale": "ko",
+        "keywords": "카메라, 세피아, 레트로, 사진, 필름, 모노크롬, 오래된, 효과, 빈티지, 향수를 불러일으키는, 스냅샷, 폴라로이드, 클래식",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "사진 촬영 품질과 카메라 조작을 개선했습니다. 사진 목록을 더 빠르게 열고, 저장한 사진 파일을 그대로 공유할 수 있습니다. 사진으로 홈 화면 아이콘 이미지도 만들 수 있습니다."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8af25c4b-12bc-4db4-94c3-6b9e6231855c"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "111fbe1a-c8dd-4116-a2cf-d1076f6889e4",
+      "attributes": {
+        "description": "Turn cafe moments and travel snapshots into photos with a nostalgic feel.\nChoose from 8 camera looks, from faded film colors to a 2000s digicam style. Start shooting and saving with 3 free cameras.\n\n3 FREE CAMERAS\n- Plain 70: gently faded colors for everyday snapshots\n- Sunset Fade: warm orange tones for golden-hour moments\n- Y2K Digicam: bright highlights and a coarse, cool-toned 2000s digital look\n\n5 MORE LOOKS, EACH A ONE-TIME PURCHASE\n- Monochrome Film: bold contrast and textured black-and-white grain\n- Pastel Film: bright, soft colors for portraits and cafe moments\n- Night Neon: cool shadows and glowing lights for night scenes\n- Toy Plastic: light leaks and a strong vignette\n- Datestamp 98: a date burned into the corner, like a 90s point-and-shoot\n\nPREVIEW BEFORE YOU BUY\nCompare all 8 looks in the live preview for free. Saving a photo taken with a paid camera requires purchasing that camera.\nEach paid camera is a separate one-time purchase. There is no subscription. Restore bought cameras with Restore Purchases in Settings.\n\nCHOOSE, SHOOT, KEEP\nPick a camera and tap the shutter. The look is applied as you shoot, without adjusting sliders afterward.\nYour shots are also saved to your photo library. Revisit them in the in-app gallery and share through the standard share menu.\n\nRetroSnap is a camera for taking new photos. It does not import or edit existing photos.",
+        "locale": "en-US",
+        "keywords": "vintage,analog,disposable,monochrome,black,white,pastel,grain,neon,night,toy,light,leak,sepia,90s",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "Improved photo capture quality and camera controls. Browse your photos more smoothly, share the original saved image, and create a Home Screen icon from a photo."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/111fbe1a-c8dd-4116-a2cf-d1076f6889e4"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "572121f7-e5eb-4fde-9511-92f199626b86",
+      "attributes": {
+        "description": "Halte Café-Momente und Reiseeindrücke mit nostalgischen Farben fest. Vergleiche 8 Kamera-Looks live – von verblasstem Film bis zur Y2K-Digitalkamera.\n\nMit Plain 70, Sunset Fade und Y2K Digicam kannst du kostenlos fotografieren und speichern. Schwarzweiß, Pastell, Neon, Spielzeugkamera und Datumsstempel sind jeweils als Einmalkauf erhältlich. Alle Looks lassen sich vor dem Kauf ausprobieren. Zum Speichern mit einer kostenpflichtigen Kamera ist deren Kauf nötig. Kein Abo. Käufe lassen sich in den Einstellungen wiederherstellen.\n\nWähle eine Kamera und drücke den Auslöser. Farben und Textur werden beim Fotografieren angewendet. Speichere Bilder in Fotos, sieh sie in der Galerie an und teile sie. RetroSnap nimmt neue Fotos auf; vorhandene Bilder werden nicht zum Bearbeiten importiert.",
+        "locale": "de-DE",
+        "keywords": "Kamera, Sepia, Retro, Film, Monochrom, Alt, Effekt, Vintage, Nostalgisch, Schnappschuss, Polaroid,",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "Die Aufnahmequalität und die Kamerabedienung wurden verbessert. Die Fotogalerie lädt schneller, und gespeicherte Fotos lassen sich als Datei teilen. Aus einem Foto kannst du auch ein Symbolbild für den Home-Bildschirm erstellen."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/572121f7-e5eb-4fde-9511-92f199626b86"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "e7f9eedb-f0c9-43ae-a8b0-6502aafde252",
+      "attributes": {
+        "description": "Photographiez vos instants au café et vos voyages avec des couleurs nostalgiques. Comparez en direct 8 rendus, du film délavé à l’appareil numérique Y2K.\n\nPhotographiez et enregistrez gratuitement avec Plain 70, Sunset Fade et Y2K Digicam. Les rendus noir et blanc, pastel, néon, appareil jouet et date imprimée sont disponibles séparément par achat unique. Essayez tous les rendus avant l’achat. L’enregistrement avec une caméra payante nécessite son achat. Aucun abonnement. Restaurez vos achats dans Réglages.\n\nChoisissez une caméra et déclenchez : couleurs et textures s’appliquent à la prise de vue. Enregistrez dans Photos, retrouvez vos clichés dans la galerie et partagez-les. RetroSnap prend de nouvelles photos ; il n’importe pas de photos existantes pour les retoucher.",
+        "locale": "fr-FR",
+        "keywords": "photo, Sépia, Rétro, Photo, Film,Effet, Vintage, Nostalgique, Instantané, Polaroïd",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "La qualité des prises de vue et les commandes de l’appareil photo ont été améliorées. Parcourez vos photos plus facilement, partagez le fichier enregistré et créez une icône pour l’écran d’accueil à partir d’une photo."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/e7f9eedb-f0c9-43ae-a8b0-6502aafde252"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "52ac7b30-4df1-43e6-aac7-d9ff2b232df8",
+      "attributes": {
+        "description": "Fotografía tus momentos en el café y tus viajes con colores nostálgicos. Compara en directo 8 estilos, desde película desvaída hasta cámara digital Y2K.\n\nHaz y guarda fotos gratis con Plain 70, Sunset Fade y Y2K Digicam. Los estilos blanco y negro, pastel, neón, cámara de juguete y sello de fecha se compran por separado mediante un pago único. Prueba todos los estilos antes de comprar. Para guardar fotos con una cámara de pago necesitas comprarla. Sin suscripción. Restaura tus compras desde Ajustes.\n\nElige una cámara y dispara: los colores y la textura se aplican al tomar la foto. Guarda en Fotos, revisa la galería y comparte. RetroSnap hace fotos nuevas; no importa fotos existentes para editarlas.",
+        "locale": "es-ES",
+        "keywords": "Cámara, Sepia, Retro, Foto, Película, Monocromo, Viejo / Antiguo, Efecto, Vintage, Nostálgico",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "Mejoramos la calidad de las capturas y los controles de la cámara. Explora tus fotos con más fluidez, comparte el archivo guardado y crea un icono para la pantalla de inicio a partir de una foto."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/52ac7b30-4df1-43e6-aac7-d9ff2b232df8"
+      }
+    }
+  ]
+}

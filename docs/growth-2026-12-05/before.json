@@ -1,0 +1,1280 @@
+{
+  "checked_at": "2026-12-04T16:21:57.200425+00:00",
+  "versions": [
+    {
+      "type": "appStoreVersions",
+      "id": "f5114ebe-c1d0-47fa-b341-8ae28d29dff0",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.3.6",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "MANUAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-11-27T18:30:27-08:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/f5114ebe-c1d0-47fa-b341-8ae28d29dff0"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "e1f15169-4cad-44be-89bc-aa465725e8f9",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.3.5",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-10-25T16:42:53-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/e1f15169-4cad-44be-89bc-aa465725e8f9"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.3.4",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-10-23T16:46:19-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/1cbf2f51-0c8c-4e63-8563-c3ccc7fd4634"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "a97e5f8c-c184-4b09-bed5-e843d2f039c2",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.3.3",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-10-23T04:52:10-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/a97e5f8c-c184-4b09-bed5-e843d2f039c2"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "d1499287-6a70-44a3-8965-9ff2fdd1dee8",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.3.2",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "MANUAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-10-19T17:17:07-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/d1499287-6a70-44a3-8965-9ff2fdd1dee8"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "5a0f5c65-4f97-45a9-bf92-ebf589b4104d",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.3.1",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-10-02T06:13:07-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/5a0f5c65-4f97-45a9-bf92-ebf589b4104d"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "260f646f-810c-4f36-be69-b13367186515",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.3.0",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2026-08-13T03:21:37-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/260f646f-810c-4f36-be69-b13367186515"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "2fedff0a-4ceb-4923-b6d9-a83db51fbe5f",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.1.2",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2024-05-09T07:46:34-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/2fedff0a-4ceb-4923-b6d9-a83db51fbe5f"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "86ea745e-b6de-4113-bd07-b8c2fdbf1df7",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.1.1",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2023-10-15T17:15:56-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/86ea745e-b6de-4113-bd07-b8c2fdbf1df7"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "0e440c8b-5942-4448-b35f-9bedf1819e89",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "0.1.0",
+        "appStoreState": "READY_FOR_SALE",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "copyright": "Takuya Endo",
+        "reviewType": "APP_STORE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "usesIdfa": null,
+        "downloadable": true,
+        "createdDate": "2023-10-08T09:04:19-07:00"
+      },
+      "relationships": {
+        "appStoreVersionLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/appStoreVersionLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/appStoreVersionLocalizations"
+          }
+        },
+        "build": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/build",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/build"
+          }
+        },
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/appStoreVersionPhasedRelease",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/appStoreVersionPhasedRelease"
+          }
+        },
+        "gameCenterAppVersion": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/gameCenterAppVersion",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/gameCenterAppVersion"
+          }
+        },
+        "routingAppCoverage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/routingAppCoverage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/routingAppCoverage"
+          }
+        },
+        "appStoreReviewDetail": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/appStoreReviewDetail",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/appStoreReviewDetail"
+          }
+        },
+        "appStoreVersionSubmission": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/appStoreVersionSubmission",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/appStoreVersionSubmission"
+          }
+        },
+        "appClipDefaultExperience": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/appClipDefaultExperience",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/appClipDefaultExperience"
+          }
+        },
+        "appStoreVersionExperiments": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/appStoreVersionExperiments",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/appStoreVersionExperiments"
+          }
+        },
+        "appStoreVersionExperimentsV2": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/appStoreVersionExperimentsV2",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/appStoreVersionExperimentsV2"
+          }
+        },
+        "customerReviews": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/customerReviews",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/customerReviews"
+          }
+        },
+        "alternativeDistributionPackage": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/relationships/alternativeDistributionPackage",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89/alternativeDistributionPackage"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/0e440c8b-5942-4448-b35f-9bedf1819e89"
+      }
+    }
+  ],
+  "localizations": [
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "5cc3783a-bdce-441d-a7eb-941c8276c8e9",
+      "attributes": {
+        "description": "カフェのひとときも、旅先の景色も、撮るだけで懐かしい1枚に。\nフィルム風から平成デジカメ風まで、8台のレトロカメラを切り替えて撮影。まずは無料の3台で、好みの写りを見つけてください。\n\n■ 無料で撮影・保存できる3台\n・プレーン70：ほんのり色褪せた、やさしいフィルム風の色\n・サンセットフェード：夕暮れに似合う、暖かなオレンジ\n・平成デジカメ：白く明るいハイライトと、少し粗い2000年代のデジカメ風\n\n■ もっと選べる5台の買い切りカメラ\n・白黒フィルム：明暗のコントラストと粒子を楽しむモノクロ写真\n・淡色フィルム：人物やカフェを、明るくやわらかな色に\n・ナイトネオン：青い影とにじむ光で、夜の街を印象的に\n・トイプラスチック：光漏れと周辺減光で、トイカメラ風に\n・デートスタンプ98：写真の右下に日付を焼き込む、90年代のスナップ風\n\n■ 買う前に、写りを確認\n8台すべてのライブプレビューを無料で見比べられます。有料カメラで撮影した写真の保存には、そのカメラの購入が必要です。\n購入はカメラごとの買い切り。サブスクリプションはありません。購入済みのカメラは、設定の「購入を復元」から復元できます。\n\n■ 選んで、撮って、見返す\n好みのカメラを選んでシャッターを押すだけ。撮影時に色や質感が付き、あとから細かく調整する手間はありません。\n撮った写真は「写真」アプリにも保存。アプリ内ギャラリーで見返したり、標準の共有メニューからシェアしたりできます。\n\n既存の写真を読み込んで加工するアプリではなく、その場で撮影を楽しむカメラアプリです。",
+        "locale": "ja",
+        "keywords": "トイ,光漏れ,ネオン,ヴィンテージ,セピア,粒子,スナップ,Y2K",
+        "marketingUrl": "https://retrosnap-entaku.web.app",
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "撮影画質とカメラの操作性を改善しました。写真一覧の表示を軽くし、保存した写真をそのまま共有できるようにしました。写真からホーム画面用のアイコン画像も作れます。"
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/5cc3783a-bdce-441d-a7eb-941c8276c8e9"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "acc8bb3c-a7d4-4721-8d2e-0f2464103135",
+      "attributes": {
+        "description": "Halte Café-Momente und Reiseeindrücke mit nostalgischen Farben fest. Vergleiche 8 Kamera-Looks live – von verblasstem Film bis zur Y2K-Digitalkamera.\n\nMit Plain 70, Sunset Fade und Y2K Digicam kannst du kostenlos fotografieren und speichern. Schwarzweiß, Pastell, Neon, Spielzeugkamera und Datumsstempel sind jeweils als Einmalkauf erhältlich. Alle Looks lassen sich vor dem Kauf ausprobieren. Zum Speichern mit einer kostenpflichtigen Kamera ist deren Kauf nötig. Kein Abo. Käufe lassen sich in den Einstellungen wiederherstellen.\n\nWähle eine Kamera und drücke den Auslöser. Farben und Textur werden beim Fotografieren angewendet. Speichere Bilder in Fotos, sieh sie in der Galerie an und teile sie. RetroSnap nimmt neue Fotos auf; vorhandene Bilder werden nicht zum Bearbeiten importiert.",
+        "locale": "de-DE",
+        "keywords": "Kamera, Sepia, Retro, Film, Monochrom, Alt, Effekt, Vintage, Nostalgisch, Schnappschuss, Polaroid,",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "Die Aufnahmequalität und die Kamerabedienung wurden verbessert. Die Fotogalerie lädt schneller, und gespeicherte Fotos lassen sich als Datei teilen. Aus einem Foto kannst du auch ein Symbolbild für den Home-Bildschirm erstellen."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/acc8bb3c-a7d4-4721-8d2e-0f2464103135"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "667e5393-4f30-421b-bf4b-b837b9cd5b60",
+      "attributes": {
+        "description": "Fotografía tus momentos en el café y tus viajes con colores nostálgicos. Compara en directo 8 estilos, desde película desvaída hasta cámara digital Y2K.\n\nHaz y guarda fotos gratis con Plain 70, Sunset Fade y Y2K Digicam. Los estilos blanco y negro, pastel, neón, cámara de juguete y sello de fecha se compran por separado mediante un pago único. Prueba todos los estilos antes de comprar. Para guardar fotos con una cámara de pago necesitas comprarla. Sin suscripción. Restaura tus compras desde Ajustes.\n\nElige una cámara y dispara: los colores y la textura se aplican al tomar la foto. Guarda en Fotos, revisa la galería y comparte. RetroSnap hace fotos nuevas; no importa fotos existentes para editarlas.",
+        "locale": "es-ES",
+        "keywords": "Cámara, Sepia, Retro, Foto, Película, Monocromo, Viejo / Antiguo, Efecto, Vintage, Nostálgico",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "Mejoramos la calidad de las capturas y los controles de la cámara. Explora tus fotos con más fluidez, comparte el archivo guardado y crea un icono para la pantalla de inicio a partir de una foto."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/667e5393-4f30-421b-bf4b-b837b9cd5b60"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "8a53dcc9-ec99-40d2-8567-ed898d9ca629",
+      "attributes": {
+        "description": "카페의 순간과 여행 풍경을 레트로 감성으로 촬영하세요. 필름풍부터 Y2K 디카 스타일까지 8가지 카메라를 실시간으로 비교할 수 있습니다.\n\nPlain 70, Sunset Fade, Y2K Digicam 3가지 카메라로 무료 촬영 및 저장이 가능합니다. 흑백, 파스텔, 네온, 토이 카메라, 날짜 스탬프 스타일은 각각 일회성 구매로 이용할 수 있습니다. 모든 카메라를 구매 전에 미리 볼 수 있으며, 유료 카메라로 촬영한 사진을 저장하려면 해당 카메라를 구매해야 합니다. 구독은 없습니다. 설정에서 구매를 복원할 수 있습니다.\n\n카메라를 고르고 촬영하면 색감과 질감이 바로 적용됩니다. 사진 보관함에 저장하고 앱 갤러리에서 다시 보거나 공유하세요. 기존 사진을 불러와 보정하는 기능이 아닌, 새로운 사진을 촬영하는 카메라입니다.",
+        "locale": "ko",
+        "keywords": "카메라, 세피아, 레트로, 사진, 필름, 모노크롬, 오래된, 효과, 빈티지, 향수를 불러일으키는, 스냅샷, 폴라로이드, 클래식",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "사진 촬영 품질과 카메라 조작을 개선했습니다. 사진 목록을 더 빠르게 열고, 저장한 사진 파일을 그대로 공유할 수 있습니다. 사진으로 홈 화면 아이콘 이미지도 만들 수 있습니다."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/8a53dcc9-ec99-40d2-8567-ed898d9ca629"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "d635bc97-8b2c-455a-906b-eab3fd46676b",
+      "attributes": {
+        "description": "Turn cafe moments and travel snapshots into photos with a nostalgic feel.\nChoose from 8 camera looks, from faded film colors to a 2000s digicam style. Start shooting and saving with 3 free cameras.\n\n3 FREE CAMERAS\n- Plain 70: gently faded colors for everyday snapshots\n- Sunset Fade: warm orange tones for golden-hour moments\n- Y2K Digicam: bright highlights and a coarse, cool-toned 2000s digital look\n\n5 MORE LOOKS, EACH A ONE-TIME PURCHASE\n- Monochrome Film: bold contrast and textured black-and-white grain\n- Pastel Film: bright, soft colors for portraits and cafe moments\n- Night Neon: cool shadows and glowing lights for night scenes\n- Toy Plastic: light leaks and a strong vignette\n- Datestamp 98: a date burned into the corner, like a 90s point-and-shoot\n\nPREVIEW BEFORE YOU BUY\nCompare all 8 looks in the live preview for free. Saving a photo taken with a paid camera requires purchasing that camera.\nEach paid camera is a separate one-time purchase. There is no subscription. Restore bought cameras with Restore Purchases in Settings.\n\nCHOOSE, SHOOT, KEEP\nPick a camera and tap the shutter. The look is applied as you shoot, without adjusting sliders afterward.\nYour shots are also saved to your photo library. Revisit them in the in-app gallery and share through the standard share menu.\n\nRetroSnap is a camera for taking new photos. It does not import or edit existing photos.",
+        "locale": "en-US",
+        "keywords": "vintage,analog,disposable,monochrome,black,white,pastel,grain,neon,night,toy,light,leak,sepia,90s",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "Improved photo capture quality and camera controls. Browse your photos more smoothly, share the original saved image, and create a Home Screen icon from a photo."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/d635bc97-8b2c-455a-906b-eab3fd46676b"
+      }
+    },
+    {
+      "type": "appStoreVersionLocalizations",
+      "id": "571e3142-7710-4fce-8711-d359c2fbf268",
+      "attributes": {
+        "description": "Photographiez vos instants au café et vos voyages avec des couleurs nostalgiques. Comparez en direct 8 rendus, du film délavé à l’appareil numérique Y2K.\n\nPhotographiez et enregistrez gratuitement avec Plain 70, Sunset Fade et Y2K Digicam. Les rendus noir et blanc, pastel, néon, appareil jouet et date imprimée sont disponibles séparément par achat unique. Essayez tous les rendus avant l’achat. L’enregistrement avec une caméra payante nécessite son achat. Aucun abonnement. Restaurez vos achats dans Réglages.\n\nChoisissez une caméra et déclenchez : couleurs et textures s’appliquent à la prise de vue. Enregistrez dans Photos, retrouvez vos clichés dans la galerie et partagez-les. RetroSnap prend de nouvelles photos ; il n’importe pas de photos existantes pour les retoucher.",
+        "locale": "fr-FR",
+        "keywords": "photo, Sépia, Rétro, Photo, Film,Effet, Vintage, Nostalgique, Instantané, Polaroïd",
+        "marketingUrl": null,
+        "promotionalText": null,
+        "supportUrl": "https://entaku0818.github.io/",
+        "whatsNew": "La qualité des prises de vue et les commandes de l’appareil photo ont été améliorées. Parcourez vos photos plus facilement, partagez le fichier enregistré et créez une icône pour l’écran d’accueil à partir d’une photo."
+      },
+      "relationships": {
+        "appScreenshotSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/relationships/appScreenshotSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/appScreenshotSets"
+          }
+        },
+        "appPreviewSets": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/relationships/appPreviewSets",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/appPreviewSets"
+          }
+        },
+        "searchKeywords": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/relationships/searchKeywords",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/searchKeywords"
+          }
+        },
+        "placements": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/relationships/placements",
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268/placements"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersionLocalizations/571e3142-7710-4fce-8711-d359c2fbf268"
+      }
+    }
+  ],
+  "app_infos": [
+    {
+      "type": "appInfos",
+      "id": "e4cd9706-bd0c-442b-ae09-3c21cbfc06b4",
+      "attributes": {
+        "appStoreState": "READY_FOR_SALE",
+        "state": "READY_FOR_DISTRIBUTION",
+        "appStoreAgeRating": "FOUR_PLUS",
+        "australiaAgeRating": null,
+        "brazilAgeRating": "L",
+        "brazilAgeRatingV2": "SELF_RATED_L",
+        "franceAgeRating": null,
+        "koreaAgeRating": null
+      },
+      "relationships": {
+        "ageRatingDeclaration": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/ageRatingDeclaration",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/ageRatingDeclaration"
+          }
+        },
+        "appInfoLocalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/appInfoLocalizations",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/appInfoLocalizations"
+          }
+        },
+        "primaryCategory": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/primaryCategory",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/primaryCategory"
+          }
+        },
+        "primarySubcategoryOne": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/primarySubcategoryOne",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/primarySubcategoryOne"
+          }
+        },
+        "primarySubcategoryTwo": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/primarySubcategoryTwo",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/primarySubcategoryTwo"
+          }
+        },
+        "secondaryCategory": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/secondaryCategory",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/secondaryCategory"
+          }
+        },
+        "secondarySubcategoryOne": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/secondarySubcategoryOne",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/secondarySubcategoryOne"
+          }
+        },
+        "secondarySubcategoryTwo": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/secondarySubcategoryTwo",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/secondarySubcategoryTwo"
+          }
+        },
+        "territoryAgeRatings": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/relationships/territoryAgeRatings",
+            "related": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4/territoryAgeRatings"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appInfos/e4cd9706-bd0c-442b-ae09-3c21cbfc06b4"
+      }
+    }
+  ],
+  "storefront": {
+    "version": "0.3.6",
+    "currentVersionReleaseDate": "2026-11-28T23:33:50Z",
+    "releaseNotes": "撮影画質とカメラの操作性を改善しました。写真一覧の表示を軽くし、保存した写真をそのまま共有できるようにしました。写真からホーム画面用のアイコン画像も作れます。",
+    "trackViewUrl": "https://apps.apple.com/jp/app/%E3%83%AC%E3%83%88%E3%83%AD%E3%82%AB%E3%83%A1%E3%83%A9-%E3%83%95%E3%82%A3%E3%83%AB%E3%83%A0%E3%82%AB%E3%83%A1%E3%83%A9%E9%A2%A8%E3%82%A8%E3%83%A2%E3%81%84%E5%86%99%E7%9C%9F/id6468934085?uo=4"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "live": {
+    "ja": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "4e45c1b170a55c2b5a0ba6c48eda6df0",
+            "fileSize": 601818
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "be5f0c5a304861acc7cc5ff73b47c1e6",
+            "fileSize": 605241
+          }
+        ]
+      }
+    ],
+    "de-DE": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "f076c6809f689cda3835070601a290cf",
+            "fileSize": 592722
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "ac76c9f736c6b162d4cc3f4e97339439",
+            "fileSize": 607713
+          }
+        ]
+      }
+    ],
+    "es-ES": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "23033cacae566f9c55c56c230b661e75",
+            "fileSize": 594926
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "54014a9134e7702203ba1f38ad0e052c",
+            "fileSize": 615001
+          }
+        ]
+      }
+    ],
+    "ko": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "270da9b7207e2502bb19f15787552f2d",
+            "fileSize": 597618
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "c7275b1570139f6030925912d5b1b37f",
+            "fileSize": 603204
+          }
+        ]
+      }
+    ],
+    "en-US": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "224d02441eaf712bb3c5e80c3dc0ee9e",
+            "fileSize": 605016
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "d4ed604e47dce451e926660e7b21bb38",
+            "fileSize": 615279
+          }
+        ]
+      }
+    ],
+    "fr-FR": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "cb48f724ba245007ce470cdbef688dba",
+            "fileSize": 599282
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "8fe0582b5633533e6937cbf01d78da1b",
+            "fileSize": 619102
+          }
+        ]
+      }
+    ]
+  },
+  "draft": {
+    "ja": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "4e45c1b170a55c2b5a0ba6c48eda6df0",
+            "fileSize": 601818
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "be5f0c5a304861acc7cc5ff73b47c1e6",
+            "fileSize": 605241
+          }
+        ]
+      }
+    ],
+    "ko": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "270da9b7207e2502bb19f15787552f2d",
+            "fileSize": 597618
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "c7275b1570139f6030925912d5b1b37f",
+            "fileSize": 603204
+          }
+        ]
+      }
+    ],
+    "en-US": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "224d02441eaf712bb3c5e80c3dc0ee9e",
+            "fileSize": 605016
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "d4ed604e47dce451e926660e7b21bb38",
+            "fileSize": 615279
+          }
+        ]
+      }
+    ],
+    "de-DE": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "f076c6809f689cda3835070601a290cf",
+            "fileSize": 592722
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "ac76c9f736c6b162d4cc3f4e97339439",
+            "fileSize": 607713
+          }
+        ]
+      }
+    ],
+    "fr-FR": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "cb48f724ba245007ce470cdbef688dba",
+            "fileSize": 599282
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "8fe0582b5633533e6937cbf01d78da1b",
+            "fileSize": 619102
+          }
+        ]
+      }
+    ],
+    "es-ES": [
+      {
+        "display": "APP_IPHONE_67",
+        "ordered_screenshots": [
+          {
+            "fileName": "0_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "23033cacae566f9c55c56c230b661e75",
+            "fileSize": 594926
+          },
+          {
+            "fileName": "1_APP_IPHONE_67_growth_20261026.jpg",
+            "sourceFileChecksum": "54014a9134e7702203ba1f38ad0e052c",
+            "fileSize": 615001
+          }
+        ]
+      }
+    ]
+  }
+}
